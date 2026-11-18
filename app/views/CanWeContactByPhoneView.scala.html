@@ -19,6 +19,7 @@
 @import uk.gov.hmrc.govukfrontend.views.html.components._
 @import uk.gov.hmrc.govukfrontend.views.html.components.implicits._
 @import uk.gov.hmrc.tai.forms.YesNoTextEntryForm
+@import uk.gov.hmrc.tai.util.CheckYourAnswersEditMode
 @import uk.gov.hmrc.tai.util.constants.FormValuesConstants
 @import uk.gov.hmrc.tai.viewModels.CanWeContactByPhoneViewModel
 
@@ -37,9 +38,7 @@
     title = viewModel.mainHeading,
     pageTitle = Some(messages("tai.service.navTitle")),
     authedUser = incomingAuthedUser,
-    backLinkContent = Some(Messages("tai.back-link.upper")),
-    backLinkUrl = Some(viewModel.backUrl),
-    backLinkId = "back-link-custom-url",
+    showBackLink = true,
     formForErrorSummary = Some(yesNoForm),
 ) {
 <div class = "govuk-grid-row">
@@ -54,7 +53,7 @@
         <p class="govuk-body">@Messages("tai.canWeContactByPhone.explanation")</p>
         <p class="govuk-body">@Messages("tai.canWeContactByPhone.explanation.pt2")</p>
 
-        @form(action = Call("POST", viewModel.continueUrl)) {
+        @form(action = CheckYourAnswersEditMode.preserve(Call("POST", viewModel.continueUrl), request)) {
 
             @govukRadios(Radios(
                 fieldset =  Some(
@@ -112,8 +111,6 @@
     </div>
 </div>
 }
-
-
 
 
 

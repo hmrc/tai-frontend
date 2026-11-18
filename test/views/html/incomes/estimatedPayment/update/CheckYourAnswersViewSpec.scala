@@ -46,8 +46,7 @@ class CheckYourAnswersViewSpec extends TaiViewSpec {
       taxablePay,
       hasBonusOrOvertime,
       totalBonusOrOvertime,
-      employer,
-      "backUrl"
+      employer
     )
 
   "checkYourAnswers" should {
@@ -58,7 +57,7 @@ class CheckYourAnswersViewSpec extends TaiViewSpec {
       messages("tai.checkYourAnswers.heading")
     )
     behave like pageWithCancelLink(controllers.routes.IncomeController.cancel(employer.id))
-    behave like pageWithBackLinkWithUrl("backUrl")
+    behave like pageWithBackLink()
 
     "display journey confirmation lines" in {
 
@@ -72,7 +71,7 @@ class CheckYourAnswersViewSpec extends TaiViewSpec {
       doc must haveCheckYourAnswersSummaryLineAnswerNew(1, monthlyPaymentFrequency)
       doc must haveCheckYourAnswersSummaryLineChangeLink(
         1,
-        controllers.income.estimatedPay.update.routes.IncomeUpdatePayPeriodController.payPeriodPage().url
+        controllers.income.estimatedPay.update.routes.IncomeUpdatePayPeriodController.payPeriodPage().url + "?edit=true"
       )
 
       doc must haveCheckYourAnswersSummaryLineNew(
@@ -82,7 +81,9 @@ class CheckYourAnswersViewSpec extends TaiViewSpec {
       doc must haveCheckYourAnswersSummaryLineAnswerNew(2, totalPay)
       doc must haveCheckYourAnswersSummaryLineChangeLink(
         2,
-        controllers.income.estimatedPay.update.routes.IncomeUpdatePayslipAmountController.payslipAmountPage().url
+        controllers.income.estimatedPay.update.routes.IncomeUpdatePayslipAmountController
+          .payslipAmountPage()
+          .url + "?edit=true"
       )
 
     }
