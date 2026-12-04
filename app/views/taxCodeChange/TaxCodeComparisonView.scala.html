@@ -36,7 +36,8 @@
         formForErrorSummary = None,
         mainHeadingText = messages("taxCode.change.yourTaxCodeChanged.h1", HtmlFormatter.htmlNonBroken(Dates.formatDate(taxCodeChangeViewModel.changeDate))),
         preHeadingText = messages("taxCode.change.journey.preHeading"),
-        maybeUserName = taxCodeChangeViewModel.maybeUserName
+        maybeUserName = taxCodeChangeViewModel.maybeUserName,
+        mainHeadingCssClass = Some("govuk-heading-l")
     )
 }
 
@@ -52,33 +53,37 @@
             @header()
 
             <div>
-                <div>
-                    @displayTaxCodeReasons(taxCodeChangeViewModel.taxCodeChangeReasons)
-                </div>
-                <div class="tax-code-change govuk-grid-row">
-                    @taxCodePairs(taxCodeChangeViewModel.pairs)
-                </div>
-                <div class="govuk-!-margin-bottom-5">
-                    @includes.link(
+                @displayTaxCodeReasons(taxCodeChangeViewModel.taxCodeChangeReasons)
+            </div>
+            @taxCodePairs(taxCodeChangeViewModel.pairs)
+            <div class="govuk-!-margin-bottom-5">
+                @includes.link(
                     id=Some("check-your-tax-button"),
                     url=routes.TaxCodeChangeController.yourTaxFreeAmount().url,
                     copy=messages("taxCode.change.yourTaxCodeChanged.checkYourTaxButton"),
-                    linkClasses=Seq("govuk-button"))
-                </div>
+                    linkClasses=Seq("govuk-body"))
             </div>
+            <h2 class="govuk-heading-s">@messages("taxCode.change.yourTaxCodeChanged.letUsKnow")</h2>
+            <p class="govuk-body">@Html(messages("taxCode.change.yourTaxCodeChanged.wrongTaxCode", includes.link(
+                id=Some("income-summary-link"),
+                url=controllers.routes.TaxAccountSummaryController.onPageLoad().url,
+                copy=messages("taxCode.change.yourTaxCodeChanged.wrongTaxCode.linkText"),
+                linkClasses=Seq("govuk-link")
+            )))</p>
+
+            <h2 class="govuk-heading-s">@messages("taxCode.change.yourTaxCodeChanged.otherHelp")</h2>
+            @includes.link(
+                id=Some("tax-codes-link"),
+                url=messages("taxCode.change.yourTaxCodeChanged.taxCodeLink"),
+                copy=messages("taxCode.change.yourTaxCodeChanged.taxCodeLinkText"),
+                linkClasses=Seq("govuk-link govuk-body"),
+                externalLink = true
+            )
 
             @printThis()
         </div>
     </div>
 
-}
-
-
-@taxCodeRecordPod(taxCodeRecord: Option[TaxCodeRecord], identifier: String) = {
-    @{taxCodeRecord match {
-        case Some(taxCodeRecord) => FormattedTaxCodeForComparison(taxCodeRecord, identifier, taxCodeChangeViewModel.scottishTaxRateBands, appConfig)
-        case _ => None
-    }}
 }
 
 @displayTaxCodeReasons(taxCodeReasons: Seq[String]) = {
@@ -88,7 +93,6 @@
             </p>
 
     } else {
-            <h2 class="govuk-heading-l"> @messages("taxCode.change.yourTaxCodeChanged.h2")</h2>
             <p aria-hidden="true" class="govuk-body">@messages("tai.taxCodeComparison.title")</p>
 
         <div class ="tax-code-change">
@@ -105,17 +109,36 @@
 }
 
 @taxCodePairs(taxCodePairs: TaxCodePairs) = {
-    <div class="govuk-grid-column-one-half tax-code-change__previous">
-        <h2 class="govuk-heading-m border-bottom-1px govuk-!-padding-bottom-2">@messages("taxCode.change.yourTaxCodeChanged.previousTaxCodes")</h2>
-        @for((pair) <- taxCodePairs.combinedTaxCodePairs) {
-            @taxCodeRecordPod(pair.previous, "previous")
-        }
-    </div>
+    <table class="govuk-table">
+        <caption class="govuk-table__caption govuk-table__caption--m">@messages("taxCode.change.yourTaxCodeChanged.newTaxCodesHeading")</caption>
+        <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">@messages("taxCode.change.yourTaxCodeChanged.employerOrPension")</th>
+                <th scope="col" class="govuk-table__header">@messages("taxCode.change.yourTaxCodeChanged.previousTaxCodes")</th>
+                <th scope="col" class="govuk-table__header">@messages("taxCode.change.yourTaxCodeChanged.newTaxCodes")</th>
+            </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+            @for((pair) <- taxCodePairs.combinedTaxCodePairs) {
+                <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header">@pair.previous.map(_.employerName).getOrElse(pair.current.map(_.employerName))</th>
+                <td class="govuk-table__cell">@pair.previous.map(_.taxCode).getOrElse(emptyCellText(oldTaxCode = true, pair.current.exists(_.pensionIndicator)))
+                </td>
+                <td class="govuk-table__cell">@pair.current.map{taxCode =>
+                        <a href="@controllers.routes.YourTaxCodeController.taxCode(taxCode.employmentId)"><span aria-hidden="true">@taxCode.taxCode</span><span class="govuk-visually-hidden">@messages("taxCode.change.yourTaxCodeChanged.taxCodeHiddenText", taxCode.taxCode)</span></a>
+                }.getOrElse(emptyCellText(oldTaxCode = false, pair.previous.exists(_.pensionIndicator)))</td>
+            }
+            </tr>
+        </tbody>
+    </table>
 
-    <div class="govuk-grid-column-one-half tax-code-change__current">
-        <h2 class="govuk-heading-m border-bottom-1px govuk-!-padding-bottom-2">@messages("taxCode.change.yourTaxCodeChanged.currentTaxCodes")</h2>
-        @for((pair) <- taxCodePairs.combinedTaxCodePairs) {
-            @taxCodeRecordPod(pair.current, "current")
-        }
-    </div>
+}
+
+@emptyCellText(oldTaxCode: Boolean, isPension: Boolean) = @{
+    (oldTaxCode, isPension) match {
+        case (false, false) => messages("taxCode.change.yourTaxCodeChanged.employmentEnded")
+        case (true, false) => messages("taxCode.change.yourTaxCodeChanged.employmentStarted")
+        case (false, true) => messages("taxCode.change.yourTaxCodeChanged.pensionEnded")
+        case (true, true) => messages("taxCode.change.yourTaxCodeChanged.pensionStarted")
+    }
 }
