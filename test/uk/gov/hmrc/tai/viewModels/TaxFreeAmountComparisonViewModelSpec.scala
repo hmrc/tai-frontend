@@ -145,6 +145,21 @@ class TaxFreeAmountComparisonViewModelSpec extends BaseSpec {
     }
 
     "return additions" when {
+      "Pension Tax Allowance is zero in both years" in {
+        val allowance = CodingComponent(PensionTaxAllowance, None, 0, "Pension Tax Allowance", Some(0))
+        val model     = TaxFreeAmountComparisonViewModel(
+          Seq(
+            CodingComponentForYear(currentTaxYear, Seq(allowance)),
+            CodingComponentForYear(nextTaxYear, Seq(allowance))
+          ),
+          Seq.empty[TaxAccountSummaryForYear]
+        )
+
+        model.hasAdditions mustBe true
+        model.additions.additions mustBe Seq(Row("PensionTaxAllowance", Seq(Some(0), Some(0))))
+        model.additions.totals mustBe Seq(0, 0)
+      }
+
       "personal allowance is present" in {
         val paAllowance       = CodingComponent(PersonalAllowancePA, None, 11500, "Personal Allowance")
         val giftAidAllowance  = CodingComponent(ProfessionalSubscriptions, None, 100, "ProfessionalSubscriptions")

@@ -58,6 +58,19 @@ class CodingComponentFormattersSpec extends PlaySpec with CodingComponentFormatt
           description = ""
         )
       }
+
+      "the Pension Tax Allowance amount is zero" in {
+        val json = Json.obj(
+          "componentType" -> "PensionTaxAllowance",
+          "amount"        -> 0,
+          "description"   -> "Pension Tax Allowance",
+          "iabdCategory"  -> "Allowance",
+          "inputAmount"   -> 0
+        )
+
+        json.as[CodingComponent](codingComponentReads) mustBe
+          CodingComponent(PensionTaxAllowance, None, 0, "Pension Tax Allowance", Some(0))
+      }
     }
   }
 
@@ -161,6 +174,7 @@ class CodingComponentFormattersSpec extends PlaySpec with CodingComponentFormatt
         JsString("EarlyYearsAdjustment").as[TaxComponentType](taxComponentTypeReads) mustBe EarlyYearsAdjustment
         JsString("LossRelief").as[TaxComponentType](taxComponentTypeReads) mustBe LossRelief
         JsString("ForeignPensionAllowance").as[TaxComponentType](taxComponentTypeReads) mustBe ForeignPensionAllowance
+        JsString("PensionTaxAllowance").as[TaxComponentType](taxComponentTypeReads) mustBe PensionTaxAllowance
         JsString("MarriedCouplesAllowanceMAE")
           .as[TaxComponentType](taxComponentTypeReads) mustBe MarriedCouplesAllowanceMAE
         JsString("MarriedCouplesAllowanceMCCP")

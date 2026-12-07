@@ -606,6 +606,30 @@ class DetailedIncomeTaxEstimateViewSpec extends TaiViewSpec {
       .attr("href") mustBe controllers.routes.PotentialUnderpaymentController.potentialUnderpaymentPage().url
   }
 
+  "render a zero pension tax allowance reduction" in {
+    val totalTax   = TotalTax(0, Seq.empty[IncomeCategory], None, None, None)
+    val components = Seq(CodingComponent(PensionTaxAllowance, None, 0, "", None))
+    val rows       = DetailedIncomeTaxEstimateViewModel.createReductionsTable(components, totalTax)
+    val document   = doc(view(createViewModel(Seq.empty, rows)))
+
+    document must haveDetailsWithTextNew(
+      s"${messages("pension.tax.allowance.title")} ${messages("pension.tax.allowance.description")}"
+    )
+    document.select("#taxPaidElsewhereTable td.govuk-table__cell--numeric").text() mustBe "£0"
+  }
+
+  "preserve nonzero reduction amount formatting" in {
+    val rows    = Seq(
+      ReductionTaxRow("description", 100, "whole pounds"),
+      ReductionTaxRow("description", BigDecimal("1234.56"), "pounds and pence")
+    )
+    val amounts = doc(view(createViewModel(Seq.empty, rows)))
+      .select("#taxPaidElsewhereTable td.govuk-table__cell--numeric")
+
+    amounts.get(0).text() mustBe "-£100"
+    amounts.get(1).text() mustBe "-£1,234.56"
+  }
+
   "have reduction tax table" in {
     val taxCodeLink = link(
       url = routes.YourTaxCodeController.taxCodes().toString,

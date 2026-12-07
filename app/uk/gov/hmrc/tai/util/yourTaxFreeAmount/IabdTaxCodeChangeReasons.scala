@@ -49,7 +49,8 @@ class IabdTaxCodeChangeReasons {
     pair.componentType == UnderPaymentFromPreviousYear || pair.componentType == EstimatedTaxYouOweThisYear || pair.componentType == EarlyYearsAdjustment
 
   private def isNewAmount(pair: CodingComponentPair): Boolean =
-    pair.previous.isEmpty && pair.current.isDefined
+    pair.previous.isEmpty && pair.current.isDefined &&
+      !(pair.componentType == PensionTaxAllowance && pair.current.contains(BigDecimal(0)))
 
   private def isChangedAmount(pair: CodingComponentPair): Boolean =
     pair.previous.isDefined && pair.current.isDefined
