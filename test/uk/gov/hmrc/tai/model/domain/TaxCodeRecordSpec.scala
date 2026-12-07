@@ -34,7 +34,8 @@ class TaxCodeRecordSpec extends PlaySpec {
         "Employer name",
         false,
         Some("1234"),
-        true
+        true,
+        1
       )
       emergencyTaxCodeRecordJson.as[TaxCodeRecord] mustEqual expectedModel
     }
@@ -48,7 +49,8 @@ class TaxCodeRecordSpec extends PlaySpec {
         "Employer name",
         false,
         Some("1234"),
-        true
+        true,
+        1
       )
       emergencyTaxCodeRecordJsonWeek1Month1.as[TaxCodeRecord] mustEqual expectedModel
     }
@@ -62,7 +64,8 @@ class TaxCodeRecordSpec extends PlaySpec {
         "Employer name",
         false,
         Some("1234"),
-        true
+        true,
+        1
       )
       taxCodeRecordJson.as[TaxCodeRecord] mustEqual expectedModel
     }
@@ -95,7 +98,8 @@ class TaxCodeRecordSpec extends PlaySpec {
       "employerName"     -> "Employer name",
       "pensionIndicator" -> false,
       "payrollNumber"    -> "1234",
-      "primary"          -> true
+      "primary"          -> true,
+      "employmentId"     -> "1"
     )
 
   private val taxCodeRecordJson =
@@ -107,7 +111,8 @@ class TaxCodeRecordSpec extends PlaySpec {
       "employerName"     -> "Employer name",
       "pensionIndicator" -> false,
       "payrollNumber"    -> "1234",
-      "primary"          -> true
+      "primary"          -> true,
+      "employmentId"     -> "1"
     )
 
   private val invalidBasisOfOperation =
@@ -119,6 +124,7 @@ class TaxCodeRecordSpec extends PlaySpec {
       "employerName"     -> "Employer name",
       "pensionIndicator" -> false,
       "payrollNumber"    -> "1234",
-      "primary"          -> true
+      "primary"          -> true,
+      "employmentId"     -> "1"
     )
 }

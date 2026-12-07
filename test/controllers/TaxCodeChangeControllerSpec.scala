@@ -166,7 +166,8 @@ class TaxCodeChangeControllerSpec extends BaseSpec with ControllerViewTestHelper
     "Employer 1",
     pensionIndicator = false,
     Some("1234"),
-    primary = true
+    primary = true,
+    1
   )
   val taxCodeRecord2: TaxCodeRecord = taxCodeRecord1.copy(startDate = startDate.plusDays(1), endDate = TaxYear().end)
 

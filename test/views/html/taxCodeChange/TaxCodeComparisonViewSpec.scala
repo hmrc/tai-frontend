@@ -39,16 +39,23 @@ class TaxCodeComparisonViewSpec extends TaiViewSpec {
     "Employer 1",
     pensionIndicator = true,
     Some("1234"),
-    primary = true
+    primary = true,
+    1
   )
   val taxCodeRecord2: TaxCodeRecord     =
-    taxCodeRecord1.copy(startDate = startDate.plusMonths(1).plusDays(1), endDate = TaxYear().end, payrollNumber = None)
+    taxCodeRecord1.copy(
+      startDate = startDate.plusMonths(1).plusDays(1),
+      endDate = TaxYear().end,
+      payrollNumber = None,
+      employmentId = 2
+    )
   val taxCodeRecord3: TaxCodeRecord     = taxCodeRecord1.copy(
     taxCode = "BR",
     startDate = startDate.plusDays(3),
     endDate = TaxYear().end,
     pensionIndicator = false,
-    payrollNumber = Some("Payroll Number")
+    payrollNumber = Some("Payroll Number"),
+    employmentId = 3
   )
   val taxCodeChange: TaxCodeChange      =
     TaxCodeChange(List(taxCodeRecord1, taxCodeRecord3), List(taxCodeRecord2, taxCodeRecord3))

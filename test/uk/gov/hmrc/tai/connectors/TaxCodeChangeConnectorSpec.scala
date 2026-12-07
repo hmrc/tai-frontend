@@ -65,7 +65,8 @@ class TaxCodeChangeConnectorSpec extends BaseSpec with WireMockHelper {
           "Employer 1",
           pensionIndicator = false,
           Some("1234"),
-          primary = true
+          primary = true,
+          1
         )
         val taxCodeRecord2 = taxCodeRecord1.copy(startDate = startDate.plusDays(2), endDate = TaxYear().end)
 
@@ -143,7 +144,8 @@ class TaxCodeChangeConnectorSpec extends BaseSpec with WireMockHelper {
         "Employer 1",
         pensionIndicator = false,
         Some("1234"),
-        primary = true
+        primary = true,
+        1
       )
       val taxCodeRecord2 = TaxCodeRecord(
         "code2",
@@ -153,7 +155,8 @@ class TaxCodeChangeConnectorSpec extends BaseSpec with WireMockHelper {
         "Employer 2",
         pensionIndicator = false,
         Some("1239"),
-        primary = true
+        primary = true,
+        1
       )
 
       val json = Json.obj(

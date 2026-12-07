@@ -38,7 +38,8 @@ class TaxCodeChangeReasonsSpec extends BaseSpec {
       employerName,
       false,
       Some("12345"),
-      false
+      false,
+      1
     )
 
   def createPrimaryTaxRecord(employerName: String): TaxCodeRecord =
@@ -50,7 +51,8 @@ class TaxCodeChangeReasonsSpec extends BaseSpec {
       employerName,
       false,
       Some("12345"),
-      true
+      true,
+      1
     )
 
   def createPensionTaxRecord(employerName: String): TaxCodeRecord =
@@ -62,7 +64,8 @@ class TaxCodeChangeReasonsSpec extends BaseSpec {
       employerName,
       true,
       Some("12345"),
-      false
+      false,
+      1
     )
 
   def createPrimaryPensionTaxRecord(employerName: String): TaxCodeRecord =
@@ -74,7 +77,8 @@ class TaxCodeChangeReasonsSpec extends BaseSpec {
       employerName,
       true,
       Some("12345"),
-      true
+      true,
+      1
     )
 
   def removedEmployer(employerName: String): String =
