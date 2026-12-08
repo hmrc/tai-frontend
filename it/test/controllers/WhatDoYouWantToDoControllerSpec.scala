@@ -155,7 +155,8 @@ class WhatDoYouWantToDoControllerSpec extends IntegrationSpec {
         s"employer$year",
         pensionIndicator = false,
         None,
-        primary = true
+        primary = true,
+        employmentId = 1
       )
 
       lazy val taxCodeChange: TaxCodeChange = {
