@@ -364,11 +364,6 @@ class ContentsCheckSpec extends IntegrationSpec with MockitoSugar with Matchers 
           "How we worked out your tax code - Check your Income Tax - GOV.UK",
           navBarExpected = true
         )
-      case "what-happens-next"                                                =>
-        ExpectedData(
-          "What happens next - Check your Income Tax - GOV.UK",
-          navBarExpected = true
-        )
       case "update-next-income-warning"                                       =>
         ExpectedData(
           "You have already sent a new estimated income - Check your Income Tax - GOV.UK",
@@ -500,7 +495,6 @@ class ContentsCheckSpec extends IntegrationSpec with MockitoSugar with Matchers 
     "/check-income-tax/incorrect-pension/warning"                              -> getExpectedData("incorrect-pension-warning"),
     "/check-income-tax/tax-code-change/tax-code-comparison"                    -> getExpectedData("tax-code-comparison"),
     "/check-income-tax/tax-code-change/your-tax-free-amount"                   -> getExpectedData("your-tax-free-amount"),
-    "/check-income-tax/tax-code-change/what-happens-next"                      -> getExpectedData("what-happens-next"),
     "/check-income-tax/update-income/next-year/income/1/warning"               -> getExpectedData("update-next-income-warning"),
     "/check-income-tax/update-income/next-year/income/1/start"                 -> getExpectedData("update-next-income-start"),
     "/check-income-tax/update-income/next-year/income/1/edit"                  -> getExpectedData("update-next-income-edit"),

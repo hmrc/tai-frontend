@@ -52,7 +52,7 @@
                     copy=messages("taxCode.change.yourTaxCodeChanged.checkYourTaxButton"),
                     linkClasses=Seq("govuk-body"))
             </div>
-            <h2 class="govuk-heading-s">@messages("taxCode.change.yourTaxCodeChanged.letUsKnow")</h2>
+            <h2 class="govuk-heading-m">@messages("taxCode.change.yourTaxCodeChanged.letUsKnow")</h2>
             <p class="govuk-body">@Html(messages("taxCode.change.yourTaxCodeChanged.wrongTaxCode", includes.link(
                 id=Some("income-summary-link"),
                 url=controllers.routes.TaxAccountSummaryController.onPageLoad().url,
@@ -60,7 +60,7 @@
                 linkClasses=Seq("govuk-link")
             )))</p>
 
-            <h2 class="govuk-heading-s">@messages("taxCode.change.yourTaxCodeChanged.otherHelp")</h2>
+            <h2 class="govuk-heading-m">@messages("taxCode.change.yourTaxCodeChanged.otherHelp")</h2>
             @includes.link(
                 id=Some("tax-codes-link"),
                 url=messages("taxCode.change.yourTaxCodeChanged.taxCodeLink"),

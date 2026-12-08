@@ -65,17 +65,16 @@ class TaxCodeChangeViewModelSpec extends BaseSpec {
   )
 
   "TaxCodeChangeViewModel apply method" must {
-    "translate the taxCodeChange object into a TaxCodePairs" in {
+    "translate the taxCodeChange object into a TaxCodePairs, matching via employmentId" in {
       val model = TaxCodeChangeViewModel(taxCodeChange, Map[String, BigDecimal](), maybeUserName = None)
 
-      val primaryPairs   = List(TaxCodePair(Some(primaryFullYearTaxCode), Some(primaryFullYearTaxCode)))
-      val secondaryPairs = List(TaxCodePair(Some(previousTaxCodeRecord1), Some(currentTaxCodeRecord1)))
+      val primaryPairs = List(TaxCodePair(Some(primaryFullYearTaxCode), Some(primaryFullYearTaxCode)))
 
       model.pairs mustEqual TaxCodePairs(
         primaryPairs,
-        secondaryPairs,
         List.empty,
-        List.empty
+        List(TaxCodePair(Some(previousTaxCodeRecord1), None)),
+        List(TaxCodePair(None, Some(currentTaxCodeRecord1)))
       )
     }
 

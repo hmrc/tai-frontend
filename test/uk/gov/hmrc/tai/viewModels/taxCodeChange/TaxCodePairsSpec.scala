@@ -423,8 +423,7 @@ class TaxCodePairsSpec extends PlaySpec {
   val currentTaxCodeRecord1    =
     previousTaxCodeRecord1.copy(
       startDate = startDate.plusMonths(1).plusDays(1),
-      endDate = TaxYear().end,
-      employmentId = 2
+      endDate = TaxYear().end
     )
   val fullYearTaxCode          =
     TaxCodeRecord(
@@ -436,10 +435,10 @@ class TaxCodePairsSpec extends PlaySpec {
       false,
       Some("B-1234"),
       false,
-      1
+      2
     )
   val primaryFullYearTaxCode   =
-    fullYearTaxCode.copy(employerName = "C", payrollNumber = Some("C-1234"), primary = true, employmentId = 2)
+    fullYearTaxCode.copy(employerName = "C", payrollNumber = Some("C-1234"), primary = true)
   val unmatchedPreviousTaxCode = TaxCodeRecord(
     "Unmatched Previous",
     startDate,

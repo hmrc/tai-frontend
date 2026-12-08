@@ -29,7 +29,7 @@ class TaxCodeChangeReasonsSpec extends BaseSpec {
   val currentEmployer                = "Current Employer"
   val employmentTaxCodeChangeReasons = new TaxCodeChangeReasons
 
-  def createTaxRecord(employerName: String): TaxCodeRecord =
+  def createTaxRecord(employerName: String, employmentId: Int = 1): TaxCodeRecord =
     TaxCodeRecord(
       "taxCode",
       startDate,
@@ -39,10 +39,10 @@ class TaxCodeChangeReasonsSpec extends BaseSpec {
       false,
       Some("12345"),
       false,
-      1
+      employmentId
     )
 
-  def createPrimaryTaxRecord(employerName: String): TaxCodeRecord =
+  def createPrimaryTaxRecord(employerName: String, employmentId: Int = 1): TaxCodeRecord =
     TaxCodeRecord(
       "taxCode",
       startDate,
@@ -52,7 +52,7 @@ class TaxCodeChangeReasonsSpec extends BaseSpec {
       false,
       Some("12345"),
       true,
-      1
+      employmentId
     )
 
   def createPensionTaxRecord(employerName: String): TaxCodeRecord =
@@ -144,15 +144,18 @@ class TaxCodeChangeReasonsSpec extends BaseSpec {
       }
 
       "return primary and secondary employment have changed at the same time" in {
-        val previous = List(createPrimaryTaxRecord(previousEmployer), createTaxRecord(previousEmployer + "1"))
-        val current  = List(createPrimaryTaxRecord(currentEmployer), createTaxRecord(currentEmployer + "1"))
+        val previous =
+          List(createPrimaryTaxRecord(previousEmployer), createTaxRecord(previousEmployer + "1", employmentId = 2))
+        val current  = List(
+          createPrimaryTaxRecord(currentEmployer, employmentId = 3),
+          createTaxRecord(currentEmployer + "1", employmentId = 4)
+        )
 
         val taxCodeChange = TaxCodeChange(previous, current)
-
         employmentTaxCodeChangeReasons.reasons(taxCodeChange) mustBe List(
           removedEmployer(previousEmployer),
-          addedEmployer(currentEmployer),
           removedEmployer(previousEmployer + "1"),
+          addedEmployer(currentEmployer),
           addedEmployer(currentEmployer + "1"),
           addMultipleEmploymentCount(2)
         )
