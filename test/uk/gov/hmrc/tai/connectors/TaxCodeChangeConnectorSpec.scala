@@ -81,7 +81,8 @@ class TaxCodeChangeConnectorSpec extends BaseSpec with WireMockHelper {
                 "employerName"     -> "Employer 1",
                 "pensionIndicator" -> false,
                 "payrollNumber"    -> "1234",
-                "primary"          -> true
+                "primary"          -> true,
+                "employmentId"     -> 1
               )
             ),
             "current"  -> Json.arr(
@@ -93,7 +94,8 @@ class TaxCodeChangeConnectorSpec extends BaseSpec with WireMockHelper {
                 "employerName"     -> "Employer 1",
                 "pensionIndicator" -> false,
                 "payrollNumber"    -> "1234",
-                "primary"          -> true
+                "primary"          -> true,
+                "employmentId"     -> 1
               )
             )
           ),
@@ -156,7 +158,7 @@ class TaxCodeChangeConnectorSpec extends BaseSpec with WireMockHelper {
         pensionIndicator = false,
         Some("1239"),
         primary = true,
-        1
+        2
       )
 
       val json = Json.obj(
@@ -169,7 +171,8 @@ class TaxCodeChangeConnectorSpec extends BaseSpec with WireMockHelper {
             "employerName"     -> "Employer 1",
             "pensionIndicator" -> false,
             "payrollNumber"    -> "1234",
-            "primary"          -> true
+            "primary"          -> true,
+            "employmentId"     -> 1
           ),
           Json.obj(
             "taxCode"          -> "code2",
@@ -179,7 +182,8 @@ class TaxCodeChangeConnectorSpec extends BaseSpec with WireMockHelper {
             "employerName"     -> "Employer 2",
             "pensionIndicator" -> false,
             "payrollNumber"    -> "1239",
-            "primary"          -> true
+            "primary"          -> true,
+            "employmentId"     -> 2
           )
         ),
         "links" -> JsArray(List())

@@ -36,7 +36,7 @@ class TaxCodeComparisonViewSpec extends TaiViewSpec {
     startDate,
     startDate.plusMonths(1),
     OtherBasisOfOperation,
-    "Employer 1",
+    "Pension 1",
     pensionIndicator = true,
     Some("1234"),
     primary = true,
@@ -44,21 +44,45 @@ class TaxCodeComparisonViewSpec extends TaiViewSpec {
   )
   val taxCodeRecord2: TaxCodeRecord     =
     taxCodeRecord1.copy(
-      startDate = startDate.plusMonths(1).plusDays(1),
-      endDate = TaxYear().end,
+      startDate = startDate,
+      endDate = startDate.plusMonths(1),
+      employerName = "Ongoing Pension",
       payrollNumber = None,
       employmentId = 2
     )
-  val taxCodeRecord3: TaxCodeRecord     = taxCodeRecord1.copy(
+  val taxCodeRecord3: TaxCodeRecord     =
+    taxCodeRecord2.copy(
+      taxCode = "1190L",
+      startDate = startDate.plusMonths(1),
+      endDate = TaxYear().end
+    )
+  val taxCodeRecord4: TaxCodeRecord     = taxCodeRecord1.copy(
     taxCode = "BR",
-    startDate = startDate.plusDays(3),
+    startDate = startDate.plusMonths(1),
     endDate = TaxYear().end,
-    pensionIndicator = false,
+    employerName = "New Pension",
     payrollNumber = Some("Payroll Number"),
     employmentId = 3
   )
+  val taxCodeRecord5: TaxCodeRecord     = taxCodeRecord1.copy(
+    employerName = "Ceased Employment",
+    pensionIndicator = false,
+    payrollNumber = Some("Payroll Number"),
+    employmentId = 5
+  )
+  val taxCodeRecord6: TaxCodeRecord     = taxCodeRecord1.copy(
+    employerName = "New Employment",
+    startDate = startDate.plusMonths(1),
+    endDate = TaxYear().end,
+    pensionIndicator = false,
+    payrollNumber = Some("Payroll Number"),
+    employmentId = 6
+  )
   val taxCodeChange: TaxCodeChange      =
-    TaxCodeChange(List(taxCodeRecord1, taxCodeRecord3), List(taxCodeRecord2, taxCodeRecord3))
+    TaxCodeChange(
+      List(taxCodeRecord1, taxCodeRecord2, taxCodeRecord5),
+      List(taxCodeRecord3, taxCodeRecord4, taxCodeRecord6)
+    )
   val viewModel: TaxCodeChangeViewModel =
     TaxCodeChangeViewModel(taxCodeChange, Map[String, BigDecimal](), maybeUserName = None)
 
@@ -92,58 +116,58 @@ class TaxCodeComparisonViewSpec extends TaiViewSpec {
   "tax code comparison" should {
     behave like pageWithBackLink()
 
-    behave like pageWithTitle(Messages("taxCode.change.journey.preHeading"))
-
-    behave like pageWithCombinedHeaderNewFormatNew(
-      preHeaderText = Messages("taxCode.change.journey.preHeading"),
-      mainHeaderText = Messages(
-        "taxCode.change.yourTaxCodeChanged.h1",
-        HtmlFormatter.htmlNonBroken(Dates.formatDate(viewModel.changeDate)).replaceAll("\u00A0", " ")
-      )
+    behave like pageWithTitle(
+      s"We changed your tax code on ${HtmlFormatter.htmlNonBroken(Dates.formatDate(viewModel.changeDate)).replaceAll("\u00A0", " ")}"
     )
 
-    "displays the previous tax code section title" in {
-      doc must haveHeadingH2WithText(Messages("taxCode.change.yourTaxCodeChanged.previousTaxCodes"))
+    "displays the table with 3 title headings tax code section title" in {
+      doc must haveTableThWithClassAndText("govuk-table__header", "Employer or pension")
+      doc must haveTableThWithClassAndText("govuk-table__header", "Previous tax codes")
+      doc must haveTableThWithClassAndText("govuk-table__header", "New tax codes")
     }
 
-    "displays the current tax code section title" in {
-      doc must haveHeadingH2WithText(Messages("taxCode.change.yourTaxCodeChanged.currentTaxCodes"))
+    "displays a row with an employer name and previous tax code and pension no longer used message" in {
+      val row = doc.getElementById(s"employment-${taxCodeRecord1.employmentId}").text()
+      row must include(taxCodeRecord1.employerName)
+      row must include(taxCodeRecord1.taxCode)
+      row must include("No longer used for Income Tax")
     }
 
-    "display the previous tax codes" in {
-      taxCodeChange.previous.foreach(testTaxCodeRecordFormat)
+    "displays a row with an employer name previous and new tax code" in {
+      val row = doc.getElementById(s"employment-${taxCodeRecord2.employmentId}").text()
+      row must include(taxCodeRecord2.employerName)
+      row must include(taxCodeRecord2.taxCode)
+      row must include(taxCodeRecord3.taxCode)
     }
 
-    "display the current tax codes" in {
-      taxCodeChange.current.foreach(testTaxCodeRecordFormat)
+    "displays a row with a pension name and new tax code and pension started message" in {
+      val row = doc.getElementById(s"employment-${taxCodeRecord4.employmentId}").text()
+      row must include(taxCodeRecord4.employerName)
+      row must include(taxCodeRecord4.taxCode)
+      row must include("Pension started")
     }
 
-    "display a button linking to the 'check your tax-free amount page" in {
+    "displays a row with an employer name and previous tax code and employment ended message" in {
+      val row = doc.getElementById(s"employment-${taxCodeRecord5.employmentId}").text()
+      row must include(taxCodeRecord5.employerName)
+      row must include(taxCodeRecord5.taxCode)
+      row must include("Employment ended")
+    }
+
+    "displays a row with an employer name and new tax code and employment started message" in {
+      val row = doc.getElementById(s"employment-${taxCodeRecord6.employmentId}").text()
+      row must include(taxCodeRecord6.employerName)
+      row must include(taxCodeRecord6.taxCode)
+      row must include("Employment started")
+    }
+
+    "display a link linking to the 'check your tax-free amount page" in {
       doc must haveLinkElement(
         "" +
           "check-your-tax-button",
         routes.TaxCodeChangeController.yourTaxFreeAmount().url,
         Messages("taxCode.change.yourTaxCodeChanged.checkYourTaxButton")
       )
-    }
-
-    "display the pension number" when {
-      "a pension" in {
-        val expectedText = Messages("tai.pensionNumber") + ": 1234"
-        doc must haveClassWithText(expectedText, "tax-code-change__payroll-number")
-      }
-    }
-
-    "display the employment number" when {
-      "a employment" in {
-        val expectedText = Messages("tai.payRollNumber") + ": " + "Payroll Number"
-        doc must haveClassWithText(expectedText, "tax-code-change__payroll-number")
-      }
-    }
-
-    "does not display payroll or pension number when the payrollNumber does not exist" in {
-      doc must haveClassCount("tax-code-change__payroll", 4)
-      doc must haveClassCount("tax-code-change__payroll-number", 3)
     }
 
     "display tax code change reasons" when {

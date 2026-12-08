@@ -90,7 +90,8 @@ class TaxCodeChangeSpec extends PlaySpec {
         "employerName"     -> "A Employer 1",
         "pensionIndicator" -> false,
         "payrollNumber"    -> "1234",
-        "primary"          -> false
+        "primary"          -> false,
+        "employmentId"     -> 1
       )
     ),
     "current"  -> Json.arr(
@@ -102,7 +103,8 @@ class TaxCodeChangeSpec extends PlaySpec {
         "employerName"     -> "A Employer 1",
         "pensionIndicator" -> false,
         "payrollNumber"    -> "1234",
-        "primary"          -> false
+        "primary"          -> false,
+        "employmentId"     -> 1
       )
     )
   )

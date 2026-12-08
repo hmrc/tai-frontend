@@ -15,7 +15,7 @@
  *@
 
 @import controllers.routes
-@import includes.{printThis, ptaHeader}
+@import includes.printThis
 @import uk.gov.hmrc.tai.config.ApplicationConfig
 @import uk.gov.hmrc.tai.model.domain.TaxCodeRecord
 @import uk.gov.hmrc.tai.util.{HtmlFormatter, TaxYearRangeUtil => Dates}
@@ -30,19 +30,8 @@
     user: controllers.auth.AuthedUser,
     messages: Messages)
 
-
-@header() = @{
-    ptaHeader(
-        formForErrorSummary = None,
-        mainHeadingText = messages("taxCode.change.yourTaxCodeChanged.h1", HtmlFormatter.htmlNonBroken(Dates.formatDate(taxCodeChangeViewModel.changeDate))),
-        preHeadingText = messages("taxCode.change.journey.preHeading"),
-        maybeUserName = taxCodeChangeViewModel.maybeUserName,
-        mainHeadingCssClass = Some("govuk-heading-l")
-    )
-}
-
 @mainTemplate(
-    title = messages("taxCode.change.journey.preHeading"),
+    title = messages("taxCode.change.yourTaxCodeChanged.h1", HtmlFormatter.htmlNonBroken(Dates.formatDate(taxCodeChangeViewModel.changeDate))),
     authedUser = Some(user),
     showBackLink = true,
     pagePrintable = true
@@ -50,7 +39,7 @@
 
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-            @header()
+            <h1 class="govuk-heading-l">@messages("taxCode.change.yourTaxCodeChanged.h1", HtmlFormatter.htmlNonBroken(Dates.formatDate(taxCodeChangeViewModel.changeDate)))</h1>
 
             <div>
                 @displayTaxCodeReasons(taxCodeChangeViewModel.taxCodeChangeReasons)
@@ -120,12 +109,12 @@
         </thead>
         <tbody class="govuk-table__body">
             @for((pair) <- taxCodePairs.combinedTaxCodePairs) {
-                <tr class="govuk-table__row">
+                <tr class="govuk-table__row" id="employment-@pair.previous.map(_.employmentId).getOrElse(pair.current.map(_.employmentId))">
                 <th scope="row" class="govuk-table__header">@pair.previous.map(_.employerName).getOrElse(pair.current.map(_.employerName))</th>
                 <td class="govuk-table__cell">@pair.previous.map(_.taxCode).getOrElse(emptyCellText(oldTaxCode = true, pair.current.exists(_.pensionIndicator)))
                 </td>
                 <td class="govuk-table__cell">@pair.current.map{taxCode =>
-                        <a href="@controllers.routes.YourTaxCodeController.taxCode(taxCode.employmentId)"><span aria-hidden="true">@taxCode.taxCode</span><span class="govuk-visually-hidden">@messages("taxCode.change.yourTaxCodeChanged.taxCodeHiddenText", taxCode.taxCode)</span></a>
+                        <a class="govuk-link" href="@controllers.routes.YourTaxCodeController.taxCode(taxCode.employmentId)"><span aria-hidden="true">@taxCode.taxCode</span><span class="govuk-visually-hidden">@messages("taxCode.change.yourTaxCodeChanged.taxCodeHiddenText", taxCode.taxCode)</span></a>
                 }.getOrElse(emptyCellText(oldTaxCode = false, pair.previous.exists(_.pensionIndicator)))</td>
             }
             </tr>
