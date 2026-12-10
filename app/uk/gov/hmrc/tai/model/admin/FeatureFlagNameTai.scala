@@ -22,4 +22,5 @@ enum FeatureFlagNameTai(val name: String) extends FeatureFlagName {
   case CyPlusOneToggle extends FeatureFlagNameTai("cy-plus-one-toggle")
   case IncomeTaxHistoryToggle extends FeatureFlagNameTai("income-tax-history-toggle")
   case DesignatoryDetailsCheck extends FeatureFlagNameTai("designatory-details-check")
+  case CompanyBenefitsChangeBannerToggle extends FeatureFlagNameTai("company-benefits-change-banner-toggle")
 }

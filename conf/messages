@@ -595,6 +595,7 @@ tai.income.details.benefit.amount.announce=- The amount of this benefit is {0}.
 tai.income.details.benefit.name.announce=Benefit type:
 tai.income.details.checkPaymentsReceived.with.employer=Check payments received from {0}
 tai.income.details.checkPaymentsReceived=Check payments received
+tai.income.details.companyBenefitsChange.bannerText = From 6 April 2027, the way you pay tax on certain company benefits is changing. Your employer will work out the Income Tax you owe and take it from your pay. You do not need to do anything.
 tai.income.details.companyBenefitsHeading=Your company benefits with {0} {1}
 tai.income.details.estimatedTaxableIncome.desc=The amount of income you will pay tax on.
 tai.income.details.estimatedTaxableIncome=Estimated taxable income

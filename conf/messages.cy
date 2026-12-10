@@ -588,6 +588,7 @@ tai.income.details.benefit.amount.announce=– Swm y budd hwn yw {0}.
 tai.income.details.benefit.name.announce=Math o fudd:
 tai.income.details.checkPaymentsReceived.with.employer=Gwirio’r taliadau sydd wedi dod i law oddi wrth {0}
 tai.income.details.checkPaymentsReceived=Gwiriwch y taliadau sydd wedi dod i law
+tai.income.details.companyBenefitsChange.bannerText =
 tai.income.details.companyBenefitsHeading=Y buddiannau cwmni a roddwyd i chi gan {0} {1}
 tai.income.details.estimatedTaxableIncome.desc=Swm yr incwm y byddwch yn talu treth arno.
 tai.income.details.estimatedTaxableIncome=Incwm trethadwy amcangyfrifedig
