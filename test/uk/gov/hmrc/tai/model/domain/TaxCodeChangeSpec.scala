@@ -71,13 +71,14 @@ class TaxCodeChangeSpec extends PlaySpec {
     "A Employer 1",
     false,
     Some("1234"),
-    false
+    false,
+    1
   )
   val currentTaxCodeRecord1  =
     previousTaxCodeRecord1.copy(startDate = startDate.plusMonths(1).plusDays(1), endDate = TaxYear().end)
   val fullYearTaxCode        =
-    TaxCodeRecord("OT", startDate, TaxYear().end, OtherBasisOfOperation, "B Employer 1", false, Some("12345"), false)
-  val primaryFullYearTaxCode = fullYearTaxCode.copy(employerName = "C", pensionIndicator = false, primary = true)
+    TaxCodeRecord("OT", startDate, TaxYear().end, OtherBasisOfOperation, "B Employer 1", false, Some("12345"), false, 1)
+  val primaryFullYearTaxCode = fullYearTaxCode.copy(employerName = "C", pensionIndicator = false, primary = true, 2)
 
   val taxCodeChangeJson = Json.obj(
     "previous" -> Json.arr(
@@ -89,7 +90,8 @@ class TaxCodeChangeSpec extends PlaySpec {
         "employerName"     -> "A Employer 1",
         "pensionIndicator" -> false,
         "payrollNumber"    -> "1234",
-        "primary"          -> false
+        "primary"          -> false,
+        "employmentId"     -> 1
       )
     ),
     "current"  -> Json.arr(
@@ -101,7 +103,8 @@ class TaxCodeChangeSpec extends PlaySpec {
         "employerName"     -> "A Employer 1",
         "pensionIndicator" -> false,
         "payrollNumber"    -> "1234",
-        "primary"          -> false
+        "primary"          -> false,
+        "employmentId"     -> 1
       )
     )
   )

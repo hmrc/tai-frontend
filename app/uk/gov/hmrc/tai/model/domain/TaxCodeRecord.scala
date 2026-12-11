@@ -29,7 +29,8 @@ case class TaxCodeRecord(
   employerName: String,
   pensionIndicator: Boolean,
   payrollNumber: Option[String],
-  primary: Boolean
+  primary: Boolean,
+  employmentId: Int
 )
 
 object TaxCodeRecord {

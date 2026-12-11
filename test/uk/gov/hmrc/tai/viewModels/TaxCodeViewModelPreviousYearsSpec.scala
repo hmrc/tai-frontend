@@ -132,9 +132,9 @@ class TaxCodeViewModelPreviousYearsSpec extends BaseSpec {
     }
 
     "be able to sort tax code records when multiple primary, secondary and pensions exist" in {
-      val taxCodePension        = makeTestTaxCodeRecord("BR", OtherBasisOfOperation, false, "Pension", true)
-      val taxCodeSecondary2     = makeTestTaxCodeRecord("BR", OtherBasisOfOperation, false, "Secondary")
-      val taxCodePrimaryPension = makeTestTaxCodeRecord("SR", OtherBasisOfOperation, true, "Primary Pension", true)
+      val taxCodePension        = makeTestTaxCodeRecord("BR", OtherBasisOfOperation, false, "Pension", true, 1)
+      val taxCodeSecondary2     = makeTestTaxCodeRecord("BR", OtherBasisOfOperation, false, "Secondary", false, 2)
+      val taxCodePrimaryPension = makeTestTaxCodeRecord("SR", OtherBasisOfOperation, true, "Primary Pension", true, 3)
 
       val result = previousYearTestViewModel(
         List(taxCodePension, taxCodePrimaryPension, taxCodeSecondary2, taxCodeRecord2, taxCodeRecord1)
@@ -313,7 +313,8 @@ class TaxCodeViewModelPreviousYearsSpec extends BaseSpec {
     basisOfOperation: BasisOfOperation,
     isPrimary: Boolean = true,
     employerName: String = "employer",
-    pensionIndicator: Boolean = false
+    pensionIndicator: Boolean = false,
+    employmentId: Int = 1
   ) =
     TaxCodeRecord(
       taxCode,
@@ -323,11 +324,12 @@ class TaxCodeViewModelPreviousYearsSpec extends BaseSpec {
       employerName,
       pensionIndicator,
       Some("payrollnumber"),
-      isPrimary
+      isPrimary,
+      employmentId
     )
 
   private val taxCodeRecord1 = makeTestTaxCodeRecord("1150L", OtherBasisOfOperation)
-  private val taxCodeRecord2 = makeTestTaxCodeRecord("BRX", OtherBasisOfOperation, false, "employer2")
+  private val taxCodeRecord2 = makeTestTaxCodeRecord("BRX", OtherBasisOfOperation, false, "employer2", employmentId = 2)
 
   private val scottishTaxRateBands = Map.empty[String, BigDecimal]
 

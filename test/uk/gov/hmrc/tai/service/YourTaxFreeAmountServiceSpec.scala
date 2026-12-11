@@ -90,7 +90,8 @@ class YourTaxFreeAmountServiceSpec extends BaseSpec {
     "Employer 1",
     false,
     Some("1234"),
-    true
+    true,
+    1
   )
   val taxCodeRecord2 = taxCodeRecord1.copy(startDate = startDate.plusDays(1), endDate = TaxYear().end)
   val taxCodeChange  = TaxCodeChange(List(taxCodeRecord1), List(taxCodeRecord2))

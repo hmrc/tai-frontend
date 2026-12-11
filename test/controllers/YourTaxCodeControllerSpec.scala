@@ -139,7 +139,8 @@ class YourTaxCodeControllerSpec extends BaseSpec {
         "A Employer 1",
         pensionIndicator = false,
         Some("1234"),
-        primary = false
+        primary = false,
+        1
       )
 
       val taxCodeRecords = List(previousTaxCodeRecord1)
