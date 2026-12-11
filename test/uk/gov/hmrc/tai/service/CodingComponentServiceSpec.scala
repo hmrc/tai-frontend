@@ -57,6 +57,16 @@ class CodingComponentServiceSpec extends BaseSpec {
       }
     }
 
+    "retain a zero Pension Tax Allowance while filtering other zero components" in {
+      val allowance = CodingComponent(PensionTaxAllowance, None, 0, "Pension Tax Allowance", Some(0))
+      val other     = CodingComponent(BalancingCharge, None, 0, "Balancing charge")
+      when(taxAccountConnector.codingComponents(any(), any())(any()))
+        .thenReturn(Future.successful(codingComponents ++ Seq(allowance, other)))
+
+      Await.result(createSut.taxFreeAmountComponents(generateNino, currentTaxYear), 5.seconds) mustBe
+        (codingComponents :+ allowance)
+    }
+
     "return empty CodingComponents" when {
       "error is NotFoundException at Connector level" in {
         val service = createSut
@@ -100,6 +110,16 @@ class CodingComponentServiceSpec extends BaseSpec {
       val result = service.taxFreeAmountComparison(generateNino)
 
       Await.result(result, 5.seconds) mustBe TaxFreeAmountComparison(Seq.empty, Seq.empty)
+    }
+
+    "retain a zero Pension Tax Allowance in both comparison periods" in {
+      val allowance = CodingComponent(PensionTaxAllowance, None, 0, "Pension Tax Allowance", Some(0))
+      val other     = CodingComponent(BalancingCharge, None, 0, "Balancing charge")
+      when(taxFreeAmountComparisonConnector.taxFreeAmountComparison(any())(any()))
+        .thenReturn(Future.successful(TaxFreeAmountComparison(Seq(allowance, other), Seq(allowance, other))))
+
+      Await.result(createSut.taxFreeAmountComparison(generateNino), 5.seconds) mustBe
+        TaxFreeAmountComparison(Seq(allowance), Seq(allowance))
     }
 
     "return BadRequestException" when {

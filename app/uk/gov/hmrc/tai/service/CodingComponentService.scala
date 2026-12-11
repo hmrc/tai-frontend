@@ -20,7 +20,7 @@ import uk.gov.hmrc.domain.Nino
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.tai.connectors.{TaxAccountConnector, TaxFreeAmountComparisonConnector}
 import uk.gov.hmrc.tai.model.TaxYear
-import uk.gov.hmrc.tai.model.domain.TaxFreeAmountComparison
+import uk.gov.hmrc.tai.model.domain.{PensionTaxAllowance, TaxFreeAmountComparison}
 import uk.gov.hmrc.tai.model.domain.calculation.CodingComponent
 
 import javax.inject.Inject
@@ -51,8 +51,5 @@ class CodingComponentService @Inject() (
     )
 
   private def filterOutZeroAmountsComponents(codingComponents: Seq[CodingComponent]): Seq[CodingComponent] =
-    codingComponents.filter {
-      case component if component.amount == 0 => false
-      case _                                  => true
-    }
+    codingComponents.filter(component => component.amount != 0 || component.componentType == PensionTaxAllowance)
 }

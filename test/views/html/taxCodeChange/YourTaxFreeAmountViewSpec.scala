@@ -19,14 +19,28 @@ package views.html.taxCodeChange
 import controllers.routes
 import play.api.i18n.Messages
 import play.twirl.api.HtmlFormat
+import uk.gov.hmrc.tai.model.CodingComponentPairModel
 import uk.gov.hmrc.tai.util.viewHelpers.TaiViewSpec
 import uk.gov.hmrc.tai.util.yourTaxFreeAmount.TaxFreeInfo
 import uk.gov.hmrc.tai.viewModels.taxCodeChange.YourTaxFreeAmountViewModel
 import uk.gov.hmrc.tai.viewModels.{ChangeLinkViewModel, TaxFreeAmountSummaryCategoryViewModel, TaxFreeAmountSummaryRowViewModel, TaxFreeAmountSummaryViewModel}
+import scala.jdk.CollectionConverters._
 
 class YourTaxFreeAmountViewSpec extends TaiViewSpec {
 
   "your tax free amount" should {
+    "display zero Pension Tax Allowance for previous and current tax codes" in {
+      val label    = Messages("tai.taxFreeAmount.table.taxComponent.PensionTaxAllowance")
+      val document = doc(createView(taxFreeAmount.copy(allowances = Seq(CodingComponentPairModel(label, 0, 0)))))
+      val row      = document.select("tr").asScala.find { row =>
+        val firstCell = row.select("td").first()
+        firstCell != null && firstCell.text() == label
+      }
+
+      row.isDefined mustBe true
+      row.get.select("td").eachText().asScala.toSeq mustBe Seq(label, "£0", "£0")
+    }
+
     behave like pageWithBackLink()
 
     behave like pageWithTitle(Messages("taxCode.change.yourTaxFreeAmount.title"))

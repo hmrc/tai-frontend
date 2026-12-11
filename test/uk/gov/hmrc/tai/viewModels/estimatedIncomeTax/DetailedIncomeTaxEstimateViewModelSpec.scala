@@ -326,6 +326,29 @@ class DetailedIncomeTaxEstimateViewModelSpec
 
     "createReductionsTable is called" must {
 
+      "include a pension tax allowance row for both zero and nonzero amounts" in {
+        val totalTax = TotalTax(0, Seq.empty[IncomeCategory], None, None, None)
+
+        Seq(BigDecimal(0), BigDecimal(1234.56)).foreach { amount =>
+          val components = Seq(CodingComponent(PensionTaxAllowance, None, amount, "", None))
+
+          DetailedIncomeTaxEstimateViewModel.createReductionsTable(components, totalTax) mustBe Seq(
+            ReductionTaxRow(
+              Messages("pension.tax.allowance.description"),
+              amount,
+              Messages("pension.tax.allowance.title")
+            )
+          )
+        }
+      }
+
+      "not include a pension tax allowance row when the component is absent" in {
+        val totalTax   = TotalTax(0, Seq.empty[IncomeCategory], None, None, None)
+        val components = Seq(CodingComponent(BRDifferenceTaxReduction, None, 100, "", None))
+
+        DetailedIncomeTaxEstimateViewModel.createReductionsTable(components, totalTax) mustBe empty
+      }
+
       "return reduction tax table" when {
 
         "there are components present which can reduce the tax" in {

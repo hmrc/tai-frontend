@@ -666,6 +666,14 @@ class ContentsCheckSpec extends IntegrationSpec with MockitoSugar with Matchers 
     TaxCodeChange(previousYears, currentYears)
   }
 
+  val pensionTaxAllowanceJson: JsObject = Json.obj(
+    "componentType" -> "PensionTaxAllowance",
+    "amount"        -> 0,
+    "description"   -> "Pension Tax Allowance",
+    "iabdCategory"  -> "Allowance",
+    "inputAmount"   -> 0
+  )
+
   val taxCodeComparisonJson: JsObject = Json.obj(
     "data" -> Json.obj(
       "previous" -> Json.arr(
@@ -676,7 +684,8 @@ class ContentsCheckSpec extends IntegrationSpec with MockitoSugar with Matchers 
           "description"   -> "Car Benefit",
           "iabdCategory"  -> "Benefit",
           "inputAmount"   -> 1
-        )
+        ),
+        pensionTaxAllowanceJson
       ),
       "current"  -> Json.arr(
         Json.obj(
@@ -686,7 +695,8 @@ class ContentsCheckSpec extends IntegrationSpec with MockitoSugar with Matchers 
           "description"   -> "Car Benefit",
           "iabdCategory"  -> "Benefit",
           "inputAmount"   -> 1
-        )
+        ),
+        pensionTaxAllowanceJson
       )
     )
   )
@@ -828,7 +838,7 @@ class ContentsCheckSpec extends IntegrationSpec with MockitoSugar with Matchers 
 
       server.stubFor(
         get(urlEqualTo(s"/tai/$generatedNino/tax-account/$year/tax-components"))
-          .willReturn(ok("""{"data":[]}"""))
+          .willReturn(ok(Json.obj("data" -> Json.arr(pensionTaxAllowanceJson)).toString()))
       )
 
       server.stubFor(
@@ -1175,6 +1185,24 @@ class ContentsCheckSpec extends IntegrationSpec with MockitoSugar with Matchers 
         status(result) mustBe expectedData.httpStatus
 
         content.title() mustBe expectedData.title
+
+        if (
+          Set(
+            "/check-income-tax/tax-free-allowance",
+            "/check-income-tax/income-tax-comparison",
+            "/check-income-tax/tax-code-change/your-tax-free-amount",
+            "/check-income-tax/detailed-income-tax-estimate"
+          ).contains(url)
+        ) {
+          val allowanceRow = content
+            .select("tr, div.govuk-summary-list__row")
+            .asScala
+            .find(
+              _.text().contains("Pension Tax Allowance")
+            )
+          allowanceRow.isDefined mustBe true
+          allowanceRow.get.text() must include("£0")
+        }
 
         val govUkBanner = content.getElementsByClass("govuk-phase-banner")
         govUkBanner.size() mustBe 1
