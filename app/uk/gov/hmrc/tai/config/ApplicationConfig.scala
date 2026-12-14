@@ -75,7 +75,7 @@ class ApplicationConfig @Inject() (
   lazy val checkUpdateProgressLinkUrl: String   = s"$trackFrontendHost/track"
   lazy val pertaxServiceUrl: String             = s"$pertaxFrontendHost/personal-account"
   lazy val pertaxServiceUpliftFailedUrl: String = s"$pertaxFrontendHost/personal-account/identity-check-failed"
-  private lazy val feedbackSurveyUrl: String    = s"$feedbackHost/feedback/TES"
+  private lazy val feedbackSurveyUrl: String    = s"$feedbackHost/feedback/TES?useServiceNavigation"
   lazy val cocarFrontendUrl: String             = s"$cocarFrontendHost/paye/company-car/details"
   lazy val marriageServiceHistoryUrl: String    = s"$tamcFrontendHost/marriage-allowance-application/history"
   lazy val medBenefitServiceUrl: String         = s"$benefitsFrontendHost/paye/benefits/medical-benefit"

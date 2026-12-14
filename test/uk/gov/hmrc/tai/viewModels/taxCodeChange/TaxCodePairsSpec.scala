@@ -108,7 +108,8 @@ class TaxCodePairsSpec extends PlaySpec {
         "Employer 1",
         false,
         Some("A-1234"),
-        false
+        false,
+        1
       )
       val secondaryEmployer2Before = TaxCodeRecord(
         "code",
@@ -118,7 +119,8 @@ class TaxCodePairsSpec extends PlaySpec {
         "Employer 2",
         false,
         Some("A-1234"),
-        false
+        false,
+        2
       )
       val secondaryEmployer1After  =
         secondaryEmployer1Before.copy(startDate = startDate.plusMonths(1), endDate = TaxYear().end)
@@ -149,7 +151,8 @@ class TaxCodePairsSpec extends PlaySpec {
         "Employer 1",
         false,
         None,
-        false
+        false,
+        1
       )
       val secondaryEmployer2Before = TaxCodeRecord(
         "code",
@@ -159,7 +162,8 @@ class TaxCodePairsSpec extends PlaySpec {
         "Employer 2",
         false,
         None,
-        false
+        false,
+        2
       )
       val secondaryEmployer1After  =
         secondaryEmployer1Before.copy(startDate = startDate.plusMonths(1), endDate = TaxYear().end)
@@ -193,7 +197,8 @@ class TaxCodePairsSpec extends PlaySpec {
         "Employer 1",
         false,
         noPayrollNumber,
-        false
+        false,
+        1
       )
       val secondaryEmployer2Before = TaxCodeRecord(
         "code",
@@ -203,7 +208,8 @@ class TaxCodePairsSpec extends PlaySpec {
         "Employer 2",
         false,
         noPayrollNumber,
-        false
+        false,
+        2
       )
       val secondaryEmployer3After  = TaxCodeRecord(
         "code",
@@ -213,7 +219,8 @@ class TaxCodePairsSpec extends PlaySpec {
         "Employer 3",
         false,
         noPayrollNumber,
-        false
+        false,
+        3
       )
       val secondaryEmployer4After  = TaxCodeRecord(
         "code",
@@ -223,7 +230,8 @@ class TaxCodePairsSpec extends PlaySpec {
         "Employer 4",
         false,
         noPayrollNumber,
-        false
+        false,
+        4
       )
 
       val model = TaxCodePairs(
@@ -252,7 +260,8 @@ class TaxCodePairsSpec extends PlaySpec {
         "Employer 1",
         false,
         None,
-        true
+        true,
+        1
       )
       val secondaryEmployer2Before = TaxCodeRecord(
         "code",
@@ -262,7 +271,8 @@ class TaxCodePairsSpec extends PlaySpec {
         "Employer 1",
         false,
         None,
-        false
+        false,
+        2
       )
 
       val primaryEmployer1After   = TaxCodeRecord(
@@ -273,7 +283,8 @@ class TaxCodePairsSpec extends PlaySpec {
         "Employer 1",
         false,
         None,
-        true
+        true,
+        1
       )
       val secondaryEmployer2After = TaxCodeRecord(
         "code",
@@ -283,7 +294,8 @@ class TaxCodePairsSpec extends PlaySpec {
         "Employer 1",
         false,
         None,
-        false
+        false,
+        2
       )
 
       val model = TaxCodePairs(
@@ -309,7 +321,8 @@ class TaxCodePairsSpec extends PlaySpec {
         "Employer 1",
         false,
         None,
-        false
+        false,
+        1
       )
       val secondaryEmployer1BBefore = TaxCodeRecord(
         "code 1b",
@@ -319,7 +332,8 @@ class TaxCodePairsSpec extends PlaySpec {
         "Employer 1",
         false,
         None,
-        false
+        false,
+        2
       )
 
       val secondaryEmployer1AAfter = TaxCodeRecord(
@@ -330,7 +344,8 @@ class TaxCodePairsSpec extends PlaySpec {
         "Employer 1",
         false,
         None,
-        false
+        false,
+        1
       )
       val secondaryEmployer1BAfter = TaxCodeRecord(
         "code 1b - after",
@@ -340,7 +355,8 @@ class TaxCodePairsSpec extends PlaySpec {
         "Employer 1",
         false,
         None,
-        false
+        false,
+        2
       )
 
       val orderings = Table(
@@ -401,13 +417,28 @@ class TaxCodePairsSpec extends PlaySpec {
     "A Employer 1",
     false,
     Some("A-1234"),
-    false
+    false,
+    1
   )
   val currentTaxCodeRecord1    =
-    previousTaxCodeRecord1.copy(startDate = startDate.plusMonths(1).plusDays(1), endDate = TaxYear().end)
+    previousTaxCodeRecord1.copy(
+      startDate = startDate.plusMonths(1).plusDays(1),
+      endDate = TaxYear().end
+    )
   val fullYearTaxCode          =
-    TaxCodeRecord("code", startDate, TaxYear().end, OtherBasisOfOperation, "B Employer 1", false, Some("B-1234"), false)
-  val primaryFullYearTaxCode   = fullYearTaxCode.copy(employerName = "C", payrollNumber = Some("C-1234"), primary = true)
+    TaxCodeRecord(
+      "code",
+      startDate,
+      TaxYear().end,
+      OtherBasisOfOperation,
+      "B Employer 1",
+      false,
+      Some("B-1234"),
+      false,
+      2
+    )
+  val primaryFullYearTaxCode   =
+    fullYearTaxCode.copy(employerName = "C", payrollNumber = Some("C-1234"), primary = true)
   val unmatchedPreviousTaxCode = TaxCodeRecord(
     "Unmatched Previous",
     startDate,
@@ -416,7 +447,8 @@ class TaxCodePairsSpec extends PlaySpec {
     "D",
     false,
     Some("D Payroll Id"),
-    false
+    false,
+    3
   )
   val unmatchedCurrentTaxCode  = TaxCodeRecord(
     "Unmatched Current",
@@ -426,7 +458,8 @@ class TaxCodePairsSpec extends PlaySpec {
     "E",
     false,
     Some("E Payroll id"),
-    false
+    false,
+    4
   )
 
   private def generateNino: Nino = new Generator(new Random).nextNino

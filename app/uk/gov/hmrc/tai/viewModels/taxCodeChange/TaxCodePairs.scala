@@ -38,9 +38,7 @@ case class TaxCodePairs(
 
 object TaxCodePairs {
   def apply(taxCodeChange: TaxCodeChange): TaxCodePairs = {
-
     val pairs = createAllPairs(taxCodeChange.previous, taxCodeChange.current)
-
     TaxCodePairs(
       primaryPairs(pairs),
       secondaryPairs(pairs),
@@ -93,10 +91,6 @@ object TaxCodePairs {
   private def unMatchedPreviousCodes(pairs: List[TaxCodePair]): List[TaxCodePair] =
     pairs.filter(taxCodeRecordPair => taxCodeRecordPair.current.isEmpty)
 
-  private def isMatchingPair(record1: TaxCodeRecord, record2: TaxCodeRecord): Boolean = {
-    def equivalentPair(r1: TaxCodeRecord, r2: TaxCodeRecord): Boolean =
-      r1.primary == r2.primary && r1.payrollNumber == r2.payrollNumber && r1.employerName == r2.employerName
-
-    (record1.primary && record2.primary) || equivalentPair(record1, record2)
-  }
+  private def isMatchingPair(record1: TaxCodeRecord, record2: TaxCodeRecord): Boolean =
+    record1.payrollNumber == record2.payrollNumber && record1.employerName == record2.employerName && record1.employmentId == record2.employmentId
 }

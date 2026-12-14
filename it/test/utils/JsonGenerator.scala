@@ -32,7 +32,8 @@ object JsonGenerator {
         |"endDate":"${record.endDate.toString}",
         |"employerName":"${record.employerName}",
         |"pensionIndicator":${record.pensionIndicator},
-        |"primary":${record.primary}
+        |"primary":${record.primary},
+        |"employmentId":${record.employmentId}
         |}"""
         }
         .mkString(",")}
@@ -46,7 +47,8 @@ object JsonGenerator {
         |"endDate":"${record.endDate.toString}",
         |"employerName":"${record.employerName}",
         |"pensionIndicator":${record.pensionIndicator},
-        |"primary":${record.primary}
+        |"primary":${record.primary},
+        |"employmentId":${record.employmentId}
         |}"""
         }
         .mkString(",")}

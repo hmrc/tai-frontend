@@ -35,27 +35,12 @@ import uk.gov.hmrc.tai.service.yourTaxFreeAmount.{DescribedYourTaxFreeAmountServ
 import uk.gov.hmrc.tai.util.yourTaxFreeAmount.TaxFreeInfo
 import uk.gov.hmrc.tai.viewModels.taxCodeChange.{TaxCodeChangeViewModel, YourTaxFreeAmountViewModel}
 import utils.BaseSpec
-import views.html.taxCodeChange.{TaxCodeComparisonView, WhatHappensNextView, YourTaxFreeAmountView}
+import views.html.taxCodeChange.{TaxCodeComparisonView, YourTaxFreeAmountView}
 
 import java.time.LocalDate
 import scala.concurrent.Future
 
 class TaxCodeChangeControllerSpec extends BaseSpec with ControllerViewTestHelper {
-
-  "whatHappensNext" must {
-    "show 'What happens next' page" when {
-      "the request has an authorised session" in {
-        implicit val request: AuthenticatedRequest[AnyContentAsFormUrlEncoded] =
-          AuthenticatedRequest(RequestBuilder.buildFakeRequestWithAuth("GET"), authedUser, fakePerson(nino))
-
-        val result = createController().whatHappensNext()(request)
-
-        status(result) mustBe OK
-
-        result rendersTheSameViewAs whatHappensNextView()
-      }
-    }
-  }
 
   "yourTaxFreeAmount" must {
     "show 'Your tax-free amount' page with comparison" when {
@@ -166,7 +151,8 @@ class TaxCodeChangeControllerSpec extends BaseSpec with ControllerViewTestHelper
     "Employer 1",
     pensionIndicator = false,
     Some("1234"),
-    primary = true
+    primary = true,
+    1
   )
   val taxCodeRecord2: TaxCodeRecord = taxCodeRecord1.copy(startDate = startDate.plusDays(1), endDate = TaxYear().end)
 
@@ -178,8 +164,6 @@ class TaxCodeChangeControllerSpec extends BaseSpec with ControllerViewTestHelper
   val taxCodeChangeReasonsService: TaxCodeChangeReasonsService             = mock[TaxCodeChangeReasonsService]
 
   private def createController() = new TaxCodeChangeTestController
-
-  private val whatHappensNextView = inject[WhatHappensNextView]
 
   private val yourTaxFreeAmountView = inject[YourTaxFreeAmountView]
 
@@ -199,7 +183,6 @@ class TaxCodeChangeControllerSpec extends BaseSpec with ControllerViewTestHelper
         mcc,
         taxCodeComparisonView,
         yourTaxFreeAmountView,
-        whatHappensNextView,
         errorPagesHandler
       ) {}
 

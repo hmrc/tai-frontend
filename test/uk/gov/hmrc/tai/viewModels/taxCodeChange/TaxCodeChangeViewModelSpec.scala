@@ -37,10 +37,15 @@ class TaxCodeChangeViewModelSpec extends BaseSpec {
     "A Employer 1",
     false,
     Some("1234"),
-    false
+    false,
+    1
   )
   val currentTaxCodeRecord1  =
-    previousTaxCodeRecord1.copy(startDate = startDate.plusMonths(1).plusDays(1), endDate = endOfTaxYear)
+    previousTaxCodeRecord1.copy(
+      startDate = startDate.plusMonths(1).plusDays(1),
+      endDate = endOfTaxYear,
+      employmentId = 2
+    )
   val fullYearTaxCode        = TaxCodeRecord(
     "1185L",
     startDate,
@@ -49,9 +54,10 @@ class TaxCodeChangeViewModelSpec extends BaseSpec {
     "B Employer 1",
     false,
     Some("12345"),
-    false
+    false,
+    3
   )
-  val primaryFullYearTaxCode = fullYearTaxCode.copy(employerName = "C", pensionIndicator = false, primary = true)
+  val primaryFullYearTaxCode = fullYearTaxCode.copy(employerName = "C", pensionIndicator = false, primary = true, 1)
 
   val taxCodeChange = TaxCodeChange(
     List(previousTaxCodeRecord1, primaryFullYearTaxCode),
@@ -59,17 +65,16 @@ class TaxCodeChangeViewModelSpec extends BaseSpec {
   )
 
   "TaxCodeChangeViewModel apply method" must {
-    "translate the taxCodeChange object into a TaxCodePairs" in {
+    "translate the taxCodeChange object into a TaxCodePairs, matching via employmentId" in {
       val model = TaxCodeChangeViewModel(taxCodeChange, Map[String, BigDecimal](), maybeUserName = None)
 
-      val primaryPairs   = List(TaxCodePair(Some(primaryFullYearTaxCode), Some(primaryFullYearTaxCode)))
-      val secondaryPairs = List(TaxCodePair(Some(previousTaxCodeRecord1), Some(currentTaxCodeRecord1)))
+      val primaryPairs = List(TaxCodePair(Some(primaryFullYearTaxCode), Some(primaryFullYearTaxCode)))
 
       model.pairs mustEqual TaxCodePairs(
         primaryPairs,
-        secondaryPairs,
         List.empty,
-        List.empty
+        List(TaxCodePair(Some(previousTaxCodeRecord1), None)),
+        List(TaxCodePair(None, Some(currentTaxCodeRecord1)))
       )
     }
 
@@ -125,7 +130,8 @@ class TaxCodeChangeViewModelSpec extends BaseSpec {
           "B Employer 1",
           false,
           Some("12345"),
-          false
+          false,
+          1
         )
         val scottishTaxRateBands = Map(taxCode -> BigDecimal(21.5))
 

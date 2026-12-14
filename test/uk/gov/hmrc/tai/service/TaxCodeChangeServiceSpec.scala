@@ -147,9 +147,11 @@ class TaxCodeChangeServiceSpec extends BaseSpec {
     "Employer 1",
     false,
     Some("1234"),
-    true
+    true,
+    1
   )
-  val taxCodeRecord2: TaxCodeRecord = taxCodeRecord1.copy(startDate = startDate.plusDays(2), endDate = TaxYear().end)
+  val taxCodeRecord2: TaxCodeRecord =
+    taxCodeRecord1.copy(startDate = startDate.plusDays(2), endDate = TaxYear().end, employmentId = 2)
 
   private def createTestService = new TestService
 

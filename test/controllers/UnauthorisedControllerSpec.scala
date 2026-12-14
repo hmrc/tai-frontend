@@ -39,7 +39,7 @@ class UnauthorisedControllerSpec extends BaseSpec {
 
       status(result) mustBe SEE_OTHER
       redirectLocation(result) mustBe Some(
-        "http://localhost:9553/bas-gateway/sign-out-without-state?continue=http://localhost:9514/feedback/TES"
+        "http://localhost:9553/bas-gateway/sign-out-without-state?continue=http://localhost:9514/feedback/TES?useServiceNavigation"
       )
     }
   }

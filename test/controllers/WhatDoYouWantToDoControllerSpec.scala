@@ -101,7 +101,8 @@ class WhatDoYouWantToDoControllerSpec extends BaseSpec with JsoupMatchers {
     "Employer 1",
     pensionIndicator = false,
     Some("1234"),
-    primary = true
+    primary = true,
+    1
   )
   val taxCodeRecord2: TaxCodeRecord       = taxCodeRecord1.copy(startDate = startDate.plusDays(1), endDate = TaxYear().end)
   val taxCodeChange: TaxCodeChange        = TaxCodeChange(List(taxCodeRecord1), List(taxCodeRecord2))

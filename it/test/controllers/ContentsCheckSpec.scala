@@ -356,17 +356,12 @@ class ContentsCheckSpec extends IntegrationSpec with MockitoSugar with Matchers 
         )
       case "tax-code-comparison"                                              =>
         ExpectedData(
-          "Your tax code change - Check your Income Tax - GOV.UK",
+          "We changed your tax code on 6 April 2023 - Check your Income Tax - GOV.UK",
           navBarExpected = true
         )
       case "your-tax-free-amount"                                             =>
         ExpectedData(
           "How we worked out your tax code - Check your Income Tax - GOV.UK",
-          navBarExpected = true
-        )
-      case "what-happens-next"                                                =>
-        ExpectedData(
-          "What happens next - Check your Income Tax - GOV.UK",
           navBarExpected = true
         )
       case "update-next-income-warning"                                       =>
@@ -500,7 +495,6 @@ class ContentsCheckSpec extends IntegrationSpec with MockitoSugar with Matchers 
     "/check-income-tax/incorrect-pension/warning"                              -> getExpectedData("incorrect-pension-warning"),
     "/check-income-tax/tax-code-change/tax-code-comparison"                    -> getExpectedData("tax-code-comparison"),
     "/check-income-tax/tax-code-change/your-tax-free-amount"                   -> getExpectedData("your-tax-free-amount"),
-    "/check-income-tax/tax-code-change/what-happens-next"                      -> getExpectedData("what-happens-next"),
     "/check-income-tax/update-income/next-year/income/1/warning"               -> getExpectedData("update-next-income-warning"),
     "/check-income-tax/update-income/next-year/income/1/start"                 -> getExpectedData("update-next-income-start"),
     "/check-income-tax/update-income/next-year/income/1/edit"                  -> getExpectedData("update-next-income-edit"),
@@ -593,7 +587,7 @@ class ContentsCheckSpec extends IntegrationSpec with MockitoSugar with Matchers 
   val totalTax: TotalTax               = TotalTax(1000, Seq(incomeCategories), None, None, None)
 
   val taxCodeRecordJson =
-    """[{"taxCodeId":2,"taxCode":"1100L","basisOfOperation":"Week 1 Month 1","startDate":"2023-09-14","endDate":"2024-04-05","employerName":"Asda","payrollNumber":"NPSQAR-62","pensionIndicator":false,"primary":true}]"""
+    """[{"taxCodeId":2,"taxCode":"1100L","basisOfOperation":"Week 1 Month 1","startDate":"2023-09-14","endDate":"2024-04-05","employerName":"Asda","payrollNumber":"NPSQAR-62","pensionIndicator":false,"primary":true, "employmentId":1}]"""
 
   val incomeJson: JsValue = Json.obj(
     "data"  -> Json.obj(
@@ -657,7 +651,8 @@ class ContentsCheckSpec extends IntegrationSpec with MockitoSugar with Matchers 
     s"employer$year",
     pensionIndicator = false,
     None,
-    primary = true
+    primary = true,
+    employmentId = 1
   )
 
   lazy val taxCodeChange: TaxCodeChange = {
