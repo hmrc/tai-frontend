@@ -98,6 +98,24 @@
             )
         </div>
 
+        @if(viewModel.propertyIncome.nonEmpty) {
+        <div class="section soft--top">
+            <h2 id="tax-on-property-income-text" class="govuk-heading-m heading-section govuk-!-margin-bottom-5 govuk-!-padding-bottom-2 govuk-!-padding-top-3">
+                @messages("tai.estimatedIncome.detailedEstimate.propertyIncome.subHeading")</h2>
+            <p id="tax-on-property-income-desc" class="govuk-body">
+                @Html(messages("tai.estimatedIncome.propertyIncome.desc",
+                withPoundPrefix(MoneyPounds(viewModel.totalPropertyIncome, 0)),
+                includes.link(
+                    id = Some("property-income-allowance-link"),
+                    copy = messages("tai.estimatedIncome.propertyIncome.desc.link"),
+                    url = messages("tai.estimatedIncome.propertyIncome.desc.link.url")
+                ).toString.trim))
+            </p>
+            @taxBandTable(tableClass = "employmentIncomeTaxDetails", taxBands = viewModel.propertyIncome, taxRegion =
+            viewModel.taxRegion)
+        </div>
+        }
+
         @if(viewModel.dividends.nonEmpty){
         <div class="section soft--top">
             <h2 id="tax-on-dividend-income-text" class="govuk-heading-m heading-section govuk-!-margin-bottom-5 govuk-!-padding-bottom-2 govuk-!-padding-top-3">
