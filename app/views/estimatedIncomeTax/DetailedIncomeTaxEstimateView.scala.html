@@ -105,11 +105,7 @@
             <p id="tax-on-property-income-desc" class="govuk-body">
                 @Html(messages("tai.estimatedIncome.propertyIncome.desc",
                 withPoundPrefix(MoneyPounds(viewModel.totalPropertyIncome, 0)),
-                includes.link(
-                    id = Some("property-income-allowance-link"),
-                    copy = messages("tai.estimatedIncome.propertyIncome.desc.link"),
-                    url = messages("tai.estimatedIncome.propertyIncome.desc.link.url")
-                ).toString.trim))
+                s"""<a id="property-income-allowance-link" class="govuk-link" href="${play.twirl.api.HtmlFormat.escape(messages("tai.estimatedIncome.propertyIncome.desc.link.url"))}">${play.twirl.api.HtmlFormat.escape(messages("tai.estimatedIncome.propertyIncome.desc.link"))}</a>"""))
             </p>
             @taxBandTable(tableClass = "employmentIncomeTaxDetails", taxBands = viewModel.propertyIncome, taxRegion =
             viewModel.taxRegion)
