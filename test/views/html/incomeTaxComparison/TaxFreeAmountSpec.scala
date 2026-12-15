@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -75,6 +75,21 @@ class TaxFreeAmountSpec extends TaiViewSpec with ViewModelHelper {
       doc must haveTdWithText("Not applicable")
       doc must haveTdWithText("£1,100")
 
+    }
+
+    "display the company benefits change information below the deductions table" in {
+      doc must haveParagraphWithText("The way you pay tax on the following company benefits is changing:")
+
+      doc must haveBulletPointWithText("company cars and fuel")
+      doc must haveBulletPointWithText("company vans and fuel")
+      doc must haveBulletPointWithText("medical insurance")
+
+      val companyBenefitsChangeExplanationText =
+        "From 6 April 2027, your employer will work out the Income Tax you owe and take it from your pay. " +
+          "This means if you have one of these benefits it will show as a £0 deduction in this table for next year. " +
+          "You do not need to do anything."
+
+      doc must haveParagraphWithText(companyBenefitsChangeExplanationText)
     }
 
     "display total table" in {
