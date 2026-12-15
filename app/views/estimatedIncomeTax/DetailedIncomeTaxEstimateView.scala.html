@@ -199,7 +199,8 @@
                     <td class="govuk-table__cell govuk-table__cell--numeric  table__cell--top-align-nowrap">
 
                         @{
-                        "-" + withPoundPrefix(MoneyPounds(taxPaidElsewhere.amount, 2))
+                        (if (taxPaidElsewhere.amount == 0) "" else "-") +
+                            withPoundPrefix(MoneyPounds(taxPaidElsewhere.amount, 2))
                         }
 
                     </td>

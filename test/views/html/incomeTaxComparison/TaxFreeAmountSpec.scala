@@ -21,6 +21,7 @@ import uk.gov.hmrc.tai.model.TaxYear
 import uk.gov.hmrc.tai.util.viewHelpers.TaiViewSpec
 import uk.gov.hmrc.tai.util.{HtmlFormatter, MonetaryUtil, MoneyPounds, TaxYearRangeUtil => Dates, ViewModelHelper}
 import uk.gov.hmrc.tai.viewModels._
+import scala.jdk.CollectionConverters._
 
 class TaxFreeAmountSpec extends TaiViewSpec with ViewModelHelper {
   "Tax free amount comparision view" must {
@@ -63,6 +64,25 @@ class TaxFreeAmountSpec extends TaiViewSpec with ViewModelHelper {
 
       doc must haveThWithText(messages("tai.taxFreeAmount.table.taxComponent.PartTimeEarnings"))
       doc must haveTdWithText("Not applicable")
+    }
+
+    "display zero Pension Tax Allowance for both tax years" in {
+      val allowanceModel = TaxFreeAmountComparisonViewModel(
+        personalAllowance,
+        Additions(Seq(Row("PensionTaxAllowance", Seq(Some(0), Some(0))))),
+        Deductions(Nil),
+        footer
+      )
+      val document       = doc(views.html.incomeTaxComparison.TaxFreeAmount(allowanceModel))
+      val row            = document
+        .select("tr")
+        .asScala
+        .find(
+          _.select("th").text() == messages("tai.taxFreeAmount.table.taxComponent.PensionTaxAllowance")
+        )
+        .get
+
+      row.select("td").eachText().asScala.toSeq mustBe Seq("£0", "£0")
     }
 
     "display deductions table" in {

@@ -99,6 +99,31 @@ class TaxFreeAmountViewSpec extends TaiViewSpec {
 
   "Tax free amount view page" must {
 
+    "display a zero Pension Tax Allowance in the additions" in {
+      val allowance  = TaxFreeAmountSummaryRowViewModel(
+        messages("tai.taxFreeAmount.table.taxComponent.PensionTaxAllowance"),
+        "£0",
+        ChangeLinkViewModel(isDisplayed = false)
+      )
+      val categories = taxFreeAmountSummaryViewModel.summaryItems.updated(
+        1,
+        taxFreeAmountSummaryViewModel.summaryItems(1).copy(rows = Seq(allowance))
+      )
+      val document   = doc(
+        template(
+          viewModel.copy(taxFreeAmountSummary = TaxFreeAmountSummaryViewModel(categories)),
+          appConfig,
+          "test user"
+        )
+      )
+
+      document.select("#summaryTable2Row1-header").text() mustBe messages(
+        "tai.taxFreeAmount.table.taxComponent.PensionTaxAllowance"
+      )
+      document.select("#summaryTable2Row1ValueCell").text() mustBe "£0"
+      document.select("#summaryTable2Row1ChangeLink").size() mustBe 0
+    }
+
     behave like pageWithTitle("main heading")
     behave like pageWithCombinedHeaderNewFormatNew(messages("tai.taxCode.preHeader"), "main heading")
     behave like pageWithBackLink()

@@ -31,6 +31,16 @@ import utils.BaseSpec
 class TaxFreeAmountSummaryViewModelSpec extends BaseSpec {
 
   "TaxFreeAmountSummaryRowViewModel apply method" must {
+    "display a zero Pension Tax Allowance without a change link" in {
+      val component = CodingComponent(PensionTaxAllowance, None, 0, "Pension Tax Allowance", Some(0))
+      val summary   = TaxFreeAmountSummaryViewModel(Seq(component), taxFreeAmountDetails, 0, appConfig)
+      val row       = summary.summaryItems(1).rows.head
+
+      row.label.value mustBe Messages("tai.taxFreeAmount.table.taxComponent.PensionTaxAllowance")
+      row.value mustBe "£0"
+      row.link mustBe ChangeLinkViewModel(isDisplayed = false)
+    }
+
     "build a label generated specifically to the coding component" in {
       val personalAllowance     = TaxFreeAmountSummaryRowViewModel(
         CodingComponent(PersonalAllowancePA, Some(123), 111, "PersonalAllowancePA"),

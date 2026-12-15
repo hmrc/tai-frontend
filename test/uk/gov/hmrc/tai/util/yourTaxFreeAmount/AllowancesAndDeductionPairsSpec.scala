@@ -43,6 +43,14 @@ class AllowancesAndDeductionPairsSpec extends PlaySpec {
     }
 
     "create coding component pairs" when {
+      "Pension Tax Allowance is zero in both periods" in {
+        val allowance = createCodingComponent(PensionTaxAllowance, None, 0, Some(0))
+        val actual    = AllowancesAndDeductionPairs.fromCodingComponents(Seq(allowance), Seq(allowance))
+
+        actual.allowances mustBe Seq(CodingComponentPair(PensionTaxAllowance, None, Some(0), Some(0), Some(0)))
+        actual.totalAllowances mustBe ((BigDecimal(0), BigDecimal(0)))
+      }
+
       "a single current component type is passed" in {
         val currentCodingComponents =
           Seq(createCodingComponent(MarriageAllowanceReceived, Some(123), 5885, inputAmount))

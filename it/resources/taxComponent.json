@@ -13,6 +13,13 @@
       "description": "state pension/state benefits",
       "iabdCategory": "NonTaxCodeIncome",
       "inputAmount": 9614.28
+    },
+    {
+      "componentType": "PensionTaxAllowance",
+      "amount": 0,
+      "description": "Pension Tax Allowance",
+      "iabdCategory": "Allowance",
+      "inputAmount": 0
     }
   ],
   "links": []

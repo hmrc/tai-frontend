@@ -50,6 +50,13 @@ class IabdTaxCodeChangeReasonsSpec extends BaseSpec {
   }
 
   "starting a new benefit" must {
+    "not report a newly supplied zero Pension Tax Allowance as a tax code change" in {
+      val allowance = CodingComponentPair(PensionTaxAllowance, None, None, Some(0), Some(0))
+      val pairs     = AllowancesAndDeductionPairs(Seq(allowance), Seq.empty)
+
+      iabdTaxCodeChangeReasons.reasons(pairs) mustBe empty
+    }
+
     "give multiple reasons when you have multiple new benefits" in {
       val newBenefit1 = CodingComponentPair(JobExpenses, None, None, Some(12345), None)
       val newBenefit2 = CodingComponentPair(CarBenefit, None, None, Some(98765), None)
