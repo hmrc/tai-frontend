@@ -129,6 +129,60 @@ class EstimatedIncomeTaxServiceSpec extends BaseSpec {
     }
   }
 
+  "hasPropertyIncome" must {
+    "return true" when {
+      "there is property income with a total income greater than zero" in {
+        val incomeCategory = Seq(
+          IncomeCategory(
+            PropertyIncomeCategory,
+            440,
+            2000,
+            2000,
+            Seq(TaxBand("B", "BR", 2000, 440, Some(0), Some(37700), 22))
+          )
+        )
+
+        EstimatedIncomeTaxService.hasPropertyIncome(incomeCategory) mustBe true
+      }
+
+      "the total income is zero but a property tax band has income" in {
+        val incomeCategory = Seq(
+          IncomeCategory(
+            PropertyIncomeCategory,
+            440,
+            2000,
+            0,
+            Seq(TaxBand("B", "BR", 2000, 440, Some(0), Some(37700), 22))
+          )
+        )
+
+        EstimatedIncomeTaxService.hasPropertyIncome(incomeCategory) mustBe true
+      }
+    }
+
+    "return false" when {
+      "the property income category has no income" in {
+        val incomeCategory = Seq(
+          IncomeCategory(PropertyIncomeCategory, 0, 0, 0, Seq(TaxBand("B", "BR", 0, 0, Some(0), Some(37700), 22)))
+        )
+
+        EstimatedIncomeTaxService.hasPropertyIncome(incomeCategory) mustBe false
+      }
+
+      "only other income categories have income" in {
+        val incomeCategory = Seq(
+          IncomeCategory(NonSavingsIncomeCategory, 3000, 15000, 27500, Seq(TaxBand("B", "BR", 15000, 3000, None, None, 20)))
+        )
+
+        EstimatedIncomeTaxService.hasPropertyIncome(incomeCategory) mustBe false
+      }
+
+      "an empty sequence is returned" in {
+        EstimatedIncomeTaxService.hasPropertyIncome(Seq.empty[IncomeCategory]) mustBe false
+      }
+    }
+  }
+
   "totalDividendIncome" must {
 
     "return the total income from dividends" in {
@@ -419,6 +473,20 @@ class EstimatedIncomeTaxServiceSpec extends BaseSpec {
       "one complex scenario is met" when {
         "reductions exist" in {
           EstimatedIncomeTaxService.isComplexViewType(codingComponents, totalTax, nonTaxCodeIncome) mustBe true
+        }
+
+        "property income exists" in {
+          val propertyIncome = Seq(
+            IncomeCategory(
+              PropertyIncomeCategory,
+              440,
+              2000,
+              2000,
+              Seq(TaxBand("B", "BR", 2000, 440, Some(0), Some(37700), 22))
+            )
+          )
+          val totalTax       = TotalTax(0, propertyIncome, None, None, None)
+          EstimatedIncomeTaxService.isComplexViewType(Seq.empty, totalTax, nonTaxCodeIncome) mustBe true
         }
       }
     }
