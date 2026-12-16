@@ -56,12 +56,14 @@ object EstimatedIncomeTaxService {
     val reductionsExist      = hasReductions(totalTax)
     val additionalTaxDue     = hasAdditionalTax(codingComponents, totalTax)
     val dividendsExist       = hasDividends(totalTax.incomeCategories)
+    val propertyIncomeExists = hasPropertyIncome(totalTax.incomeCategories)
     val nonCodedIncomeExists = hasNonCodedIncome(nonTaxCodeIncome.otherNonTaxCodeIncomes)
     val savingsExist         = hasSavings(totalTax)
 
     reductionsExist ||
     additionalTaxDue ||
     dividendsExist ||
+    propertyIncomeExists ||
     nonCodedIncomeExists ||
     savingsExist
   }
@@ -128,6 +130,12 @@ object EstimatedIncomeTaxService {
 
   def hasDividends(incomeCategories: Seq[IncomeCategory]): Boolean =
     totalDividendIncome(incomeCategories) > 0
+
+  def hasPropertyIncome(incomeCategories: Seq[IncomeCategory]): Boolean =
+    incomeCategories.exists { category =>
+      category.incomeCategoryType == PropertyIncomeCategory &&
+      (category.totalIncome > 0 || category.taxBands.exists(_.income > 0))
+    }
 
   def totalDividendIncome(incomeCategories: Seq[IncomeCategory]): BigDecimal =
     incomeCategories

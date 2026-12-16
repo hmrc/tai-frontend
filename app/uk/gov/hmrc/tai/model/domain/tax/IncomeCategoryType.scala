@@ -20,6 +20,7 @@ import play.api.libs.json.{Format, JsResult, JsString, JsSuccess, JsValue}
 
 sealed trait IncomeCategoryType
 case object NonSavingsIncomeCategory extends IncomeCategoryType
+case object PropertyIncomeCategory extends IncomeCategoryType
 case object UntaxedInterestIncomeCategory extends IncomeCategoryType
 case object BankInterestIncomeCategory extends IncomeCategoryType
 case object UkDividendsIncomeCategory extends IncomeCategoryType
@@ -31,6 +32,7 @@ object IncomeCategoryType {
     override def reads(json: JsValue): JsResult[IncomeCategoryType] =
       json.as[String] match {
         case "NonSavingsIncomeCategory"       => JsSuccess(NonSavingsIncomeCategory)
+        case "PropertyIncomeCategory"         => JsSuccess(PropertyIncomeCategory)
         case "UntaxedInterestIncomeCategory"  => JsSuccess(UntaxedInterestIncomeCategory)
         case "BankInterestIncomeCategory"     => JsSuccess(BankInterestIncomeCategory)
         case "UkDividendsIncomeCategory"      => JsSuccess(UkDividendsIncomeCategory)

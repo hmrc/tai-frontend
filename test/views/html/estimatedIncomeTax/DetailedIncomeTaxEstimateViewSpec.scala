@@ -474,6 +474,64 @@ class DetailedIncomeTaxEstimateViewSpec extends TaiViewSpec {
       )
     }
 
+    "have tax on property income section" when {
+
+      val propertyBands = List(
+        TaxBand("B", "BR", 10270, 2259, Some(0), Some(37700), 22),
+        TaxBand("D0", "D0", 4730, 1987, Some(37700), Some(125140), 42)
+      )
+
+      "the user has property income" in {
+        val model    = defaultViewModel.copy(propertyIncome = propertyBands, totalPropertyIncome = 15000)
+        val document = doc(detailedIncomeTaxEstimate(model))
+
+        document                                                    must haveH2HeadingWithText(
+          messages("tai.estimatedIncome.detailedEstimate.propertyIncome.subHeading")
+        )
+        document                                                    must haveElementWithId("tax-on-property-income-desc")
+        document.getElementById("tax-on-property-income-desc").text must include(
+          "Your total income from property this year is estimated at £15,000."
+        )
+
+        val link = document.getElementById("property-income-allowance-link")
+        link.attr("href") mustBe "https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income"
+        link.hasAttr("target") mustBe false
+        link.text mustBe messages("tai.estimatedIncome.propertyIncome.desc.link")
+        document.getElementById("tax-on-property-income-desc").text must include(
+          "Find out more about tax-free allowances on property and trading income."
+        )
+
+        document must haveTdWithText("£10,270")
+        document must haveTdWithText("22%")
+        document must haveTdWithText("£2,259")
+        document must haveTdWithText("£4,730")
+        document must haveTdWithText("42%")
+        document must haveTdWithText("£1,987")
+      }
+
+      "the property income section is shown above the savings and dividend sections" in {
+        val savingsBand = TaxBand("LSR", "", 1000, 220, None, None, 22)
+        val model       = defaultViewModel.copy(
+          propertyIncome = propertyBands,
+          totalPropertyIncome = 15000,
+          savings = Seq(savingsBand)
+        )
+        val document    = doc(detailedIncomeTaxEstimate(model))
+        val headingIds  = document.select("h2[id]").eachAttr("id")
+
+        headingIds.indexOf("tax-on-property-income-text") must be >= 0
+        headingIds.indexOf("tax-on-property-income-text") must be < headingIds.indexOf("tax-on-savings-text")
+        headingIds.indexOf("tax-on-property-income-text") must be < headingIds.indexOf("tax-on-dividend-income-text")
+      }
+
+      "the user has no property income" in {
+        val document = doc(detailedIncomeTaxEstimate(defaultViewModel))
+
+        document mustNot haveElementWithId("tax-on-property-income-text")
+        document mustNot haveElementWithId("tax-on-property-income-desc")
+      }
+    }
+
     "have tax on your dividend income section" in {
 
       doc(view) must haveH2HeadingWithText(messages("tai.estimatedIncome.detailedEstimate.dividendIncome.subHeading"))
