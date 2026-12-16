@@ -49,7 +49,7 @@ class taxBandTableSpec extends TaiViewSpec {
     }
 
     "display the given tax band types" in {
-      doc(view).select(".bandType0").text() mustBe "Dividend Allowance"
+      doc(view).select(".bandType0").text() mustBe "Tax-free amount"
       doc(view).select(".bandType1").text() mustBe "Basic rate"
       doc(view).select(".bandType2").text() mustBe "Higher rate"
       doc(view).select(".bandType3").text() mustBe "Additional rate"
