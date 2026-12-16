@@ -171,7 +171,13 @@ class EstimatedIncomeTaxServiceSpec extends BaseSpec {
 
       "only other income categories have income" in {
         val incomeCategory = Seq(
-          IncomeCategory(NonSavingsIncomeCategory, 3000, 15000, 27500, Seq(TaxBand("B", "BR", 15000, 3000, None, None, 20)))
+          IncomeCategory(
+            NonSavingsIncomeCategory,
+            3000,
+            15000,
+            27500,
+            Seq(TaxBand("B", "BR", 15000, 3000, None, None, 20))
+          )
         )
 
         EstimatedIncomeTaxService.hasPropertyIncome(incomeCategory) mustBe false
