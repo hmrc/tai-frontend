@@ -527,9 +527,9 @@ class DetailedIncomeTaxEstimateViewSpec extends TaiViewSpec {
         val dividendsIndex =
           headings.indexOf(messages("tai.estimatedIncome.detailedEstimate.dividendIncome.subHeading"))
 
-        payeIndex must be >= 0
-        propertyIndex must be > payeIndex
-        savingsIndex must be > propertyIndex
+        payeIndex      must be >= 0
+        propertyIndex  must be > payeIndex
+        savingsIndex   must be > propertyIndex
         dividendsIndex must be > savingsIndex
       }
 
