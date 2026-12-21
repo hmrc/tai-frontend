@@ -10,6 +10,9 @@ ThisBuild / majorVersion := 3
 ThisBuild / scalaVersion := "3.3.6"
 ThisBuild / scalafmtOnCompile := true
 
+ThisBuild / excludeDependencies += ExclusionRule("com.rabbitmq", "amqp-client")
+ThisBuild / excludeDependencies += ExclusionRule("io.jsonwebtoken", "jjwt-impl")
+
 lazy val plugins: Seq[Plugins]         = Seq(play.sbt.PlayScala, SbtWeb)
 lazy val playSettings: Seq[Setting[?]] = Seq(
   routesImport ++= Seq(
