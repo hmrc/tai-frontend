@@ -509,7 +509,7 @@ class DetailedIncomeTaxEstimateViewSpec extends TaiViewSpec {
         document must haveTdWithText("£1,987")
       }
 
-      "the property income section is shown above the savings and dividend sections" in {
+      "the sections are shown in the order PAYE, property, savings, dividends" in {
         val savingsBand = TaxBand("LSR", "", 1000, 220, None, None, 22)
         val model       = defaultViewModel.copy(
           propertyIncome = propertyBands,
@@ -517,11 +517,20 @@ class DetailedIncomeTaxEstimateViewSpec extends TaiViewSpec {
           savings = Seq(savingsBand)
         )
         val document    = doc(detailedIncomeTaxEstimate(model))
-        val headingIds  = document.select("h2[id]").eachAttr("id")
+        val headings    = document.select("h2").eachText()
 
-        headingIds.indexOf("tax-on-property-income-text") must be >= 0
-        headingIds.indexOf("tax-on-property-income-text") must be < headingIds.indexOf("tax-on-savings-text")
-        headingIds.indexOf("tax-on-property-income-text") must be < headingIds.indexOf("tax-on-dividend-income-text")
+        val payeIndex      = headings.indexOf(messages("tax.on.your.employment.income"))
+        val propertyIndex  =
+          headings.indexOf(messages("tai.estimatedIncome.detailedEstimate.propertyIncome.subHeading"))
+        val savingsIndex   =
+          headings.indexOf(messages("tai.estimatedIncome.detailedEstimate.savingsInterest.subHeading"))
+        val dividendsIndex =
+          headings.indexOf(messages("tai.estimatedIncome.detailedEstimate.dividendIncome.subHeading"))
+
+        payeIndex must be >= 0
+        propertyIndex must be > payeIndex
+        savingsIndex must be > propertyIndex
+        dividendsIndex must be > savingsIndex
       }
 
       "the user has no property income" in {
