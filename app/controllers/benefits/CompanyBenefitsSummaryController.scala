@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,8 +21,10 @@ import controllers.{ErrorPagesHandler, TaiBaseController}
 import pages.benefits.EndCompanyBenefitsUpdateIncomePage
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import repository.JourneyCacheRepository
+import uk.gov.hmrc.mongoFeatureToggles.services.FeatureFlagService
 import uk.gov.hmrc.tai.config.ApplicationConfig
 import uk.gov.hmrc.tai.model.TaxYear
+import uk.gov.hmrc.tai.model.admin.FeatureFlagNameTai.CompanyBenefitsChangeBannerToggle
 import uk.gov.hmrc.tai.service.benefits.BenefitsService
 import uk.gov.hmrc.tai.service.{EmploymentService, TaxAccountService}
 import uk.gov.hmrc.tai.util.EmpIdCheck
@@ -37,6 +39,7 @@ class CompanyBenefitsSummaryController @Inject() (
   taxAccountService: TaxAccountService,
   employmentService: EmploymentService,
   benefitsService: BenefitsService,
+  featureFlagService: FeatureFlagService,
   authenticate: AuthJourney,
   applicationConfig: ApplicationConfig,
   mcc: MessagesControllerComponents,
@@ -88,12 +91,14 @@ class CompanyBenefitsSummaryController @Inject() (
                 case None                    => false
               }
 
-              val result = if (!isUpdateInProgress) {
-                journeyCacheRepository.clear(request.userAnswers.sessionId, nino.nino).map(_ => (): Unit)
-              } else {
-                Future.successful((): Unit)
-              }
-              result.map(_ => Ok(companyBenefits(companyBenefitsSummaryViewModel)))
+              for {
+                bannerFlag <- featureFlagService.get(CompanyBenefitsChangeBannerToggle)
+                _          <- if (!isUpdateInProgress) {
+                                journeyCacheRepository.clear(request.userAnswers.sessionId, nino.nino)
+                              } else {
+                                Future.successful(())
+                              }
+              } yield Ok(companyBenefits(companyBenefitsSummaryViewModel, bannerFlag.isEnabled))
 
             case _ =>
               Future.successful(errorPagesHandler.internalServerError("Error while fetching company benefits details"))

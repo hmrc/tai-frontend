@@ -1,5 +1,5 @@
 @*
- * Copyright 2023 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,7 +24,7 @@
 
 @this(main: MainTemplate)
 
-@(model: CompanyBenefitsSummaryViewModel)(implicit request:DataRequest[_], messages: Messages)
+@(model: CompanyBenefitsSummaryViewModel, showCompanyBenefitsChangeBanner: Boolean)(implicit request:DataRequest[_], messages: Messages)
 
 @mainHeading = @{
     messages("tai.income.details.companyBenefitsHeading", <span class="carry-over">{model.empOrPensionName}</span>, TaxYearRangeUtil.currentTaxYearRange)
@@ -40,6 +40,21 @@
             copy=Messages("return.to.your.income.tax.summary"),
             linkClasses=Seq("link-back"))
     </p>
+}
+
+@companyBenefitsChangeBanner = {
+    <div class="govuk-notification-banner" role="region" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+        <div class="govuk-notification-banner__header">
+            <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
+                @messages("checkProgress.important")
+            </h2>
+        </div>
+        <div class="govuk-notification-banner__content">
+            <h3 class="govuk-notification-banner__heading">
+                @messages("tai.income.details.companyBenefitsChange.bannerText")
+            </h3>
+        </div>
+    </div>
 }
 
 @header() = @{
@@ -61,6 +76,9 @@
 
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
+        @if(showCompanyBenefitsChangeBanner) {
+            @companyBenefitsChangeBanner
+        }
         @header()
     </div>
 </div>

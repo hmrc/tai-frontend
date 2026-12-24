@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,11 +23,13 @@ import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.{reset, times, verify, when}
 import pages.benefits.EndCompanyBenefitsUpdateIncomePage
 import play.api.mvc.Results.NotFound
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import repository.JourneyCacheRepository
 import uk.gov.hmrc.domain.{Generator, Nino}
+import uk.gov.hmrc.mongoFeatureToggles.model.FeatureFlag
 import uk.gov.hmrc.tai.model.UserAnswers
-import uk.gov.hmrc.tai.model.domain._
+import uk.gov.hmrc.tai.model.admin.FeatureFlagNameTai.CompanyBenefitsChangeBannerToggle
+import uk.gov.hmrc.tai.model.domain.*
 import uk.gov.hmrc.tai.model.domain.benefits.{Benefits, CompanyCarBenefit, GenericBenefit}
 import uk.gov.hmrc.tai.model.domain.income.{Live, OtherBasisOfOperation, TaxCodeIncome, Week1Month1BasisOfOperation}
 import uk.gov.hmrc.tai.service.benefits.BenefitsService
@@ -97,6 +99,7 @@ class CompanyBenefitsSummaryControllerSpec extends BaseSpec {
     taxAccountService,
     employmentService,
     benefitsService,
+    mockFeatureFlagService,
     mockAuthJourney,
     appConfig,
     mcc,
@@ -114,7 +117,10 @@ class CompanyBenefitsSummaryControllerSpec extends BaseSpec {
   override def beforeEach(): Unit = {
     super.beforeEach()
     setup(baseUserAnswers)
-    reset(benefitsService, mockJourneyCacheRepository, taxAccountService, employmentService)
+    reset(benefitsService, mockJourneyCacheRepository, taxAccountService, employmentService, mockFeatureFlagService)
+
+    when(mockFeatureFlagService.get(CompanyBenefitsChangeBannerToggle))
+      .thenReturn(Future.successful(FeatureFlag(CompanyBenefitsChangeBannerToggle, isEnabled = true)))
   }
 
   "onPageLoad" must {
@@ -168,6 +174,28 @@ class CompanyBenefitsSummaryControllerSpec extends BaseSpec {
         val doc = Jsoup.parse(contentAsString(result))
         doc.title() must include(
           s"Your company benefits with ${employment.name} ${TaxYearRangeUtil.currentTaxYearRangeBreak} - Check your Income Tax - GOV.UK"
+        )
+      }
+
+      "display the company benefits change banner when the toggle is enabled" in {
+        when(mockFeatureFlagService.get(CompanyBenefitsChangeBannerToggle))
+          .thenReturn(Future.successful(FeatureFlag(CompanyBenefitsChangeBannerToggle, isEnabled = true)))
+        when(taxAccountService.taxCodeIncomes(any(), any())(any()))
+          .thenReturn(Future.successful(Right(taxCodeIncomes)))
+        when(employmentService.employment(any(), any(), any())(any()))
+          .thenReturn(Future.successful(Some(employment)))
+        when(benefitsService.benefits(any(), any())(any()))
+          .thenReturn(Future.successful(benefits))
+        when(mockJourneyCacheRepository.clear(any(), any()))
+          .thenReturn(Future.successful(true))
+
+        val result = sut.onPageLoad(employmentId)(RequestBuilder.buildFakeRequestWithAuth("GET"))
+
+        status(result) mustBe OK
+
+        val doc = Jsoup.parse(contentAsString(result))
+        doc.select(".govuk-notification-banner__content").text() must include(
+          "From 6 April 2027, the way you pay tax on certain company benefits is changing."
         )
       }
     }
