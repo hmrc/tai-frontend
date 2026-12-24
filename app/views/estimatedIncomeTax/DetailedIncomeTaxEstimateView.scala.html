@@ -98,16 +98,16 @@
             )
         </div>
 
-        @if(viewModel.dividends.nonEmpty){
+        @if(viewModel.propertyIncome.nonEmpty) {
         <div class="section soft--top">
-            <h2 id="tax-on-dividend-income-text" class="govuk-heading-m heading-section govuk-!-margin-bottom-5 govuk-!-padding-bottom-2 govuk-!-padding-top-3">
-                @messages("tai.estimatedIncome.detailedEstimate.dividendIncome.subHeading")</h2>
-            <p id="tax-on-dividend-income-desc" class="govuk-body">
-                @messages("tai.estimatedIncome.dividend.para.desc",
-                MoneyPounds(viewModel.totalDividendIncome, 0).quantity,
-                MoneyPounds(viewModel.taxFreeDividendAllowance, 0).quantity)
+            <h2 id="tax-on-property-income-text" class="govuk-heading-m heading-section govuk-!-margin-bottom-5 govuk-!-padding-bottom-2 govuk-!-padding-top-3">
+                @messages("tai.estimatedIncome.detailedEstimate.propertyIncome.subHeading")</h2>
+            <p id="tax-on-property-income-desc" class="govuk-body">
+                @Html(messages("tai.estimatedIncome.propertyIncome.desc",
+                withPoundPrefix(MoneyPounds(viewModel.totalPropertyIncome, 0)),
+                s"""<a id="property-income-allowance-link" class="govuk-link" href="${play.twirl.api.HtmlFormat.escape(messages("tai.estimatedIncome.propertyIncome.desc.link.url"))}">${play.twirl.api.HtmlFormat.escape(messages("tai.estimatedIncome.propertyIncome.desc.link"))}</a>"""))
             </p>
-            @taxBandTable(tableClass = "employmentIncomeTaxDetails", taxBands = viewModel.dividends, taxRegion =
+            @taxBandTable(tableClass = "employmentIncomeTaxDetails", taxBands = viewModel.propertyIncome, taxRegion =
             viewModel.taxRegion)
         </div>
         }
@@ -130,6 +130,20 @@
             @taxBandTable(tableClass = "employmentIncomeTaxDetails", taxBands = viewModel.savings.toList, taxRegion =
             viewModel.taxRegion)
 
+        </div>
+        }
+
+        @if(viewModel.dividends.nonEmpty){
+        <div class="section soft--top">
+            <h2 id="tax-on-dividend-income-text" class="govuk-heading-m heading-section govuk-!-margin-bottom-5 govuk-!-padding-bottom-2 govuk-!-padding-top-3">
+                @messages("tai.estimatedIncome.detailedEstimate.dividendIncome.subHeading")</h2>
+            <p id="tax-on-dividend-income-desc" class="govuk-body">
+                @messages("tai.estimatedIncome.dividend.para.desc",
+                MoneyPounds(viewModel.totalDividendIncome, 0).quantity,
+                MoneyPounds(viewModel.taxFreeDividendAllowance, 0).quantity)
+            </p>
+            @taxBandTable(tableClass = "employmentIncomeTaxDetails", taxBands = viewModel.dividends, taxRegion =
+            viewModel.taxRegion)
         </div>
         }
 
