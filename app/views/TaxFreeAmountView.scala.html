@@ -81,12 +81,6 @@
                 <ul class="govuk-list govuk-list--spaced">
                     <li>
                         @link(
-                            id=Some("addMissingAddition"),
-                            url=appConfig.taxFreeAllowanceLinkUrl,
-                            copy=Messages("tai.taxFreeAmount.missing.additionsOrDeductions.allowanceAndTaxRelief"))
-                    </li>
-                    <li>
-                        @link(
                             id=Some("addMissingDeduction"),
                             url=appConfig.companyBenefitsLinkUrl,
                             copy=Messages("tai.taxFreeAmount.missing.additionsOrDeductions.companyBenefits"))
@@ -108,6 +102,12 @@
                             id=Some("addMissingIncome"),
                             url=appConfig.otherIncomeLinkUrl,
                             copy=Messages("tai.taxFreeAmount.missing.additionsOrDeductions.otherIncome"))
+                    </li>
+                    <li>
+                        @link(
+                            id=Some("addMissingAddition"),
+                            url=appConfig.taxFreeAllowanceLinkUrl,
+                            copy=Messages("tai.taxFreeAmount.missing.additionsOrDeductions.allowanceAndTaxRelief"))
                     </li>
                 </ul>
             </div>
