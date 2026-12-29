@@ -82,7 +82,7 @@ gift.aid.tax.relief=You made Gift Aid donations of £{0} during this tax year wh
 gift.aid.tax.relief.brd.charge=You made Gift Aid donations of £{0} during this tax year which give you tax-relief and an Income Tax saving of £{1}. This includes a basic rate difference deduction of £{2}.
 gift.aid.tax.relief.brd.reduction=You made Gift Aid donations of £{0} during this tax year which give you tax-relief and an Income Tax saving of £{1}. This includes a basic rate divergence addition of £{2}.
 pension.tax.allowance.title=Pension Tax Allowance
-pension.tax.allowance.description=Pension tax allowance description
+pension.tax.allowance.description=You are of State Pension age, or you will reach State Pension age during this tax year.  Based on your total income you are eligible for Pension Tax Allowance. If your income increases, your tax reduction will reduce, or you may no longer be eligible.
 
 label.HMRC= HM Revenue & Customs
 label.closed_sundays_and_bank_holidays=Closed Sundays and bank holidays.
@@ -740,8 +740,8 @@ tai.incomeTaxComparison.whatHappensNext.tellAboutChange.companyBenefitsReaderTex
 tai.incomeTaxComparison.whatHappensNext.tellAboutChange.companyBenefitsText=company benefits
 tai.incomeTaxComparison.whatHappensNext.tellAboutChange.otherIncomeText=income from another source
 tai.incomeTaxComparison.whatHappensNext.tellAboutChange.otherIncomeReaderText=Tell us about income from another source.
-tai.incomeTaxComparison.whatHappensNext.tellAboutChange.allowanceTaxReliefText=Blind Person’s Allowance, employment expenses and Gift Aid
-tai.incomeTaxComparison.whatHappensNext.tellAboutChange.allowanceTaxReliefReaderText=Tell us about Blind Person’s Allowance, employment expenses and Gift Aid
+tai.incomeTaxComparison.whatHappensNext.tellAboutChange.allowanceTaxReliefText=Blind Person's Allowance, employment expenses or Gift Aid
+tai.incomeTaxComparison.whatHappensNext.tellAboutChange.allowanceTaxReliefReaderText=Tell us about blind Person’s Allowance, employment expenses or Gift Aid
 tai.incomeTaxComparison.returnToPAYEIncomeTaxOverview.link=Return to your PAYE Income Tax overview
 tai.incomeTaxComparison.welshAmendmentToDate={0}
 tai.incomeTaxComparison.dateWithoutWelshAmendment={0}
