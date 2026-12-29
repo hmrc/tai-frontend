@@ -199,6 +199,68 @@ class DetailedIncomeTaxEstimateViewModelSpec
       }
     }
 
+    "looking at property income" when {
+
+      "return property income bands that have an income and the total property income" in {
+
+        val basicRateBand  = TaxBand("B", "BR", 10270, 2259.40, Some(0), Some(37700), 22)
+        val higherRateBand = TaxBand("D0", "D0", 4730, 1986.60, Some(37700), Some(125140), 42)
+        val unusedBand     = TaxBand("D1", "D1", 0, 0, Some(125140), None, 47)
+
+        val incomeCategories = Seq(
+          IncomeCategory(PropertyIncomeCategory, 4246, 15000, 15000, Seq(basicRateBand, higherRateBand, unusedBand))
+        )
+        val totalTax         = TotalTax(100, incomeCategories, None, None, None, None)
+        val model            =
+          DetailedIncomeTaxEstimateViewModel(
+            totalTax,
+            taxCodeIncomes,
+            taxCodeSummary,
+            Seq.empty,
+            nonTaxCodeIncome,
+            false
+          )
+
+        model.propertyIncome must contain theSameElementsAs Seq(basicRateBand, higherRateBand)
+        model.totalPropertyIncome mustBe BigDecimal(15000)
+      }
+
+      "not include property income bands in the non-savings bands" in {
+
+        val propertyBand     = TaxBand("B", "BR", 2036, 447.92, Some(0), Some(37700), 22)
+        val incomeCategories = Seq(IncomeCategory(PropertyIncomeCategory, 447.92, 2036, 2036, Seq(propertyBand)))
+        val totalTax         = TotalTax(100, incomeCategories, None, None, None, None)
+        val model            =
+          DetailedIncomeTaxEstimateViewModel(
+            totalTax,
+            taxCodeIncomes,
+            taxCodeSummary,
+            Seq.empty,
+            nonTaxCodeIncome,
+            false
+          )
+
+        model.nonSavings must not contain propertyBand
+      }
+
+      "return no property income when there is no property income category" in {
+
+        val totalTax = TotalTax(100, Seq.empty, None, None, None, None)
+        val model    =
+          DetailedIncomeTaxEstimateViewModel(
+            totalTax,
+            taxCodeIncomes,
+            taxCodeSummary,
+            Seq.empty,
+            nonTaxCodeIncome,
+            false
+          )
+
+        model.propertyIncome mustBe empty
+        model.totalPropertyIncome mustBe BigDecimal(0)
+      }
+    }
+
     "looking at savings" when {
 
       "containsHSR1orHSR2 is called" must {

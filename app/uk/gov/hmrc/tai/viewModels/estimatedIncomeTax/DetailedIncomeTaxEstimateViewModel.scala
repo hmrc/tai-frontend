@@ -44,7 +44,9 @@ case class DetailedIncomeTaxEstimateViewModel(
   taxOnIncomeTypeHeading: String,
   taxOnIncomeTypeDescription: String,
   newIncomeEstimateAvailable: Boolean,
-  totalEstimatedIncomeDescription: String
+  totalEstimatedIncomeDescription: String,
+  propertyIncome: List[TaxBand] = List.empty,
+  totalPropertyIncome: BigDecimal = 0
 ) extends ViewModelHelper
 
 object DetailedIncomeTaxEstimateViewModel extends IncomeTaxEstimateHelper {
@@ -63,6 +65,16 @@ object DetailedIncomeTaxEstimateViewModel extends IncomeTaxEstimateHelper {
       .flatMap(_.taxBands)
       .filter(_.income > 0)
       .filterNot(_.rate == 0)
+
+    val propertyIncomeCategories = totalTax.incomeCategories
+      .filter(_.incomeCategoryType == PropertyIncomeCategory)
+
+    val propertyIncome = propertyIncomeCategories
+      .flatMap(_.taxBands)
+      .filter(_.income > 0)
+      .toList
+
+    val totalPropertyIncome = propertyIncomeCategories.map(_.totalIncome).sum
 
     val savings: Seq[TaxBand] = totalTax.incomeCategories
       .filter { category =>
@@ -111,7 +123,9 @@ object DetailedIncomeTaxEstimateViewModel extends IncomeTaxEstimateHelper {
       taxOnIncomeTypeHeading,
       taxOnIncomeTypeDescription,
       newIncomeEstimateAvailable,
-      totalEstimatedIncomeDescription
+      totalEstimatedIncomeDescription,
+      propertyIncome,
+      totalPropertyIncome
     )
   }
 

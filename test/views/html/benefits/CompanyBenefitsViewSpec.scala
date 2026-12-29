@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,7 +18,6 @@ package views.html.benefits
 
 import controllers.auth.{AuthedUser, DataRequest}
 import org.jsoup.Jsoup
-import org.jsoup.nodes.Document
 import play.api.libs.json.Json
 import play.api.mvc.{AnyContent, Request}
 import play.api.test.FakeRequest
@@ -27,7 +26,6 @@ import uk.gov.hmrc.domain.Nino
 import uk.gov.hmrc.tai.model.UserAnswers
 import uk.gov.hmrc.tai.util.constants.TaiConstants
 import uk.gov.hmrc.tai.util.viewHelpers.TaiViewSpec
-import uk.gov.hmrc.tai.viewModels.IncomeSourceSummaryViewModel
 import uk.gov.hmrc.tai.viewModels.CompanyBenefitViewModel
 import uk.gov.hmrc.tai.viewModels.benefit.CompanyBenefitsSummaryViewModel
 
@@ -49,7 +47,7 @@ class CompanyBenefitsViewSpec extends TaiViewSpec {
 
   private lazy val modelWithCompanyBenefits = model.copy(benefits = companyBenefits)
   private val template: CompanyBenefitsView = inject[CompanyBenefitsView]
-  override def view: Html                   = template(model)
+  override def view: Html                   = template(model, showCompanyBenefitsChangeBanner = false)
 
   private lazy val companyBenefits = Seq(
     CompanyBenefitViewModel("ben1", BigDecimal(100.20), "url1"),
@@ -64,13 +62,26 @@ class CompanyBenefitsViewSpec extends TaiViewSpec {
     true
   )
 
+  "display the company benefits change banner when CompanyBenefitsChangeBannerToggle is enabled" in {
+    val testDoc = Jsoup.parse(template(model, showCompanyBenefitsChangeBanner = true).toString)
+
+    val expectedBannerText = "From 6 April 2027, the way you pay tax on certain company benefits is changing. " +
+      "Your employer will work out the Income Tax you owe and take it from your pay. " +
+      "You do not need to do anything."
+
+    testDoc must haveElementAtPathWithText(
+      ".govuk-notification-banner .govuk-notification-banner__heading",
+      expectedBannerText
+    )
+  }
+
   "display a company benefit section" in {
     doc must haveDivWithId("companyBenefitsSection")
   }
 
   "use conditional logic to display a company benefits list" which {
     "displays the list when benefits are present in the view model" in {
-      val testDoc = Jsoup.parse(template(modelWithCompanyBenefits).toString)
+      val testDoc = Jsoup.parse(template(modelWithCompanyBenefits, showCompanyBenefitsChangeBanner = false).toString)
       testDoc must haveElementAtPathWithId("#companyBenefitsSection dl", "companyBenefitList")
     }
 
@@ -84,7 +95,7 @@ class CompanyBenefitsViewSpec extends TaiViewSpec {
   }
 
   "display the appropriate number of company benefit list entries" in {
-    val testDoc = Jsoup.parse(template(modelWithCompanyBenefits).toString)
+    val testDoc = Jsoup.parse(template(modelWithCompanyBenefits, showCompanyBenefitsChangeBanner = false).toString)
     testDoc must haveElementWithId("companyBenefitList")
     testDoc must haveElementAtPathWithId("#companyBenefitList dt", "companyBenefitTerm1")
     testDoc must haveElementAtPathWithId("#companyBenefitList dt", "companyBenefitTerm2")
@@ -93,7 +104,7 @@ class CompanyBenefitsViewSpec extends TaiViewSpec {
   }
 
   "display the appropriate content with a specific company benefit list entry" in {
-    val testDoc = Jsoup.parse(template(modelWithCompanyBenefits).toString)
+    val testDoc = Jsoup.parse(template(modelWithCompanyBenefits, showCompanyBenefitsChangeBanner = false).toString)
     testDoc must haveElementAtPathWithText(
       "#companyBenefitTerm1",
       s"ben1"
@@ -122,7 +133,9 @@ class CompanyBenefitsViewSpec extends TaiViewSpec {
 
   "use conditional logic to display a link to add a company car" which {
     "displays the link when the view model flag is set" in {
-      val testDoc = Jsoup.parse(template(model.copy(displayAddCompanyCarLink = true)).toString)
+      val testDoc = Jsoup.parse(
+        template(model.copy(displayAddCompanyCarLink = true), showCompanyBenefitsChangeBanner = false).toString
+      )
       testDoc must haveLinkWithUrlWithID(
         "addMissingCompanyCarLink",
         controllers.routes.ExternalServiceRedirectController
@@ -131,7 +144,9 @@ class CompanyBenefitsViewSpec extends TaiViewSpec {
       )
     }
     "hides the link when the view model flag is not set" in {
-      val testDoc = Jsoup.parse(template(model.copy(displayAddCompanyCarLink = false)).toString)
+      val testDoc = Jsoup.parse(
+        template(model.copy(displayAddCompanyCarLink = false), showCompanyBenefitsChangeBanner = false).toString
+      )
       testDoc must not(haveElementWithId("addMissingCompanyCarLink"))
     }
   }
